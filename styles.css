@@ -1,0 +1,1083 @@
+/* ==========================================================================
+   Convite Especial para Bianca ❤️ — Luxury Editorial Stylesheet
+   Palette: Deep Obsidian Wine, Velvet Bordeaux, Soft Crimson, Warm Ivory
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #070204;
+  --bg-wine-deep: #130408;
+  --bg-wine-rich: #21070e;
+  --bg-card: rgba(20, 6, 10, 0.68);
+
+  --crimson-soft: #c4364b;
+  --crimson-glow: #9e2134;
+  --crimson-bright: #dc4c62;
+  --border-subtle: rgba(196, 54, 75, 0.22);
+  --border-highlight: rgba(220, 76, 98, 0.42);
+
+  --text-ivory: #f8f3f2;
+  --text-champagne: #e3d5d3;
+  --text-muted: #ab9491;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Ambient Background & Lighting
+   ========================================================================== */
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 0%, #1c060c 0%, #0b0305 55%, #050102 100%);
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.55;
+  will-change: transform, opacity;
+}
+
+.ambient-glow--top {
+  width: 540px;
+  height: 360px;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(168, 32, 53, 0.32) 0%, rgba(92, 14, 26, 0) 70%);
+  animation: pulseAmbient 10s ease-in-out infinite alternate;
+}
+
+.ambient-glow--center {
+  width: 620px;
+  height: 620px;
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -30%);
+  background: radial-gradient(circle, rgba(142, 24, 42, 0.18) 0%, rgba(28, 5, 10, 0) 72%);
+}
+
+.ambient-glow--bottom {
+  width: 500px;
+  height: 340px;
+  bottom: -110px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(176, 36, 56, 0.24) 0%, rgba(60, 8, 17, 0) 70%);
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes pulseAmbient {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-50%) scale(0.96);
+  }
+  100% {
+    opacity: 0.72;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+/* ==========================================================================
+   Main Layout & Generous Spacing
+   ========================================================================== */
+
+.invitation-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: clamp(3.25rem, 8vh, 5.5rem) clamp(1.35rem, 5vw, 2.75rem);
+  margin: 0 auto;
+  transition: opacity 0.75s var(--ease-luxury), transform 0.75s var(--ease-luxury);
+}
+
+.invitation-wrapper.is-hidden {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.98);
+  pointer-events: none;
+}
+
+.invitation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(3rem, 6.5vh, 4.75rem);
+}
+
+/* Staggered Entrance Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  animation: fadeUpLuxury 1.1s var(--ease-luxury) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes fadeUpLuxury {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   1. Introdução
+   ========================================================================== */
+
+.intro-section {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  width: 100%;
+}
+
+.ornament-line {
+  height: 1px;
+  width: clamp(28px, 8vw, 56px);
+  background: linear-gradient(90deg, transparent, var(--crimson-soft), transparent);
+  opacity: 0.65;
+}
+
+.eyebrow-text {
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 2vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--text-champagne);
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(33, 7, 14, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   2. Fotografia
+   ========================================================================== */
+
+.photo-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(201, 59, 79, 0.22) 0%,
+    rgba(30, 7, 13, 0.55) 45%,
+    rgba(201, 59, 79, 0.14) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 30px 70px -15px rgba(0, 0, 0, 0.9),
+    0 0 50px -12px rgba(176, 36, 56, 0.24);
+  transition: transform 0.6s var(--ease-luxury), box-shadow 0.6s var(--ease-luxury),
+    border-color 0.6s var(--ease-luxury);
+}
+
+.photo-frame:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-highlight);
+  box-shadow:
+    0 36px 80px -14px rgba(0, 0, 0, 0.94),
+    0 0 65px -8px rgba(196, 54, 75, 0.32);
+}
+
+.photo-frame-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 0%, rgba(220, 76, 98, 0.22), transparent 65%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.photo-inner {
+  position: relative;
+  width: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #110407;
+  /* Subtle inner vignette border without altering image faces/colors */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Important: Zero color/contrast filters and natural aspect ratio so faces & features remain 100% unaltered */
+.couple-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  filter: none;
+  transition: transform 0.85s var(--ease-luxury);
+}
+
+.photo-frame:hover .couple-photo {
+  transform: scale(1.015);
+}
+
+.couple-photo.is-missing {
+  display: none;
+}
+
+/* Discreet Luxury Placeholder when foto.jpg is not yet added */
+.photo-placeholder {
+  display: none;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 1.5rem;
+  background: radial-gradient(circle at 50% 35%, #240810 0%, #100306 100%);
+  color: var(--text-champagne);
+  cursor: pointer;
+}
+
+.photo-placeholder.is-visible {
+  display: flex;
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: 260px;
+}
+
+.placeholder-icon {
+  font-size: 1.5rem;
+  color: var(--crimson-soft);
+  opacity: 0.85;
+}
+
+.placeholder-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--text-ivory);
+  letter-spacing: 0.02em;
+}
+
+.placeholder-subtitle {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.placeholder-subtitle code {
+  color: var(--text-champagne);
+  background: rgba(196, 54, 75, 0.16);
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+}
+
+.photo-select-btn {
+  margin-top: 0.5rem;
+  padding: 0.65rem 1.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-ivory);
+  background: rgba(196, 54, 75, 0.22);
+  border: 1px solid var(--border-highlight);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.3s var(--ease-luxury);
+}
+
+.photo-select-btn:hover {
+  background: rgba(196, 54, 75, 0.38);
+  transform: translateY(-1px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   3. Mensagem
+   ========================================================================== */
+
+.message-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 3.8vh, 2.5rem);
+  max-width: 540px;
+}
+
+.love-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 3.65rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: var(--text-ivory);
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+}
+
+.divider-signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.divider-line {
+  width: 58px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(220, 76, 98, 0.5), transparent);
+}
+
+.divider-diamond {
+  font-size: 0.55rem;
+  color: var(--crimson-soft);
+  opacity: 0.8;
+}
+
+.message-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 2.8vh, 1.85rem);
+}
+
+.message-paragraph {
+  font-family: var(--font-sans);
+  font-size: clamp(1.04rem, 2.8vw, 1.18rem);
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--text-champagne);
+  letter-spacing: 0.015em;
+}
+
+.message-lead {
+  color: var(--text-ivory);
+  font-weight: 400;
+}
+
+.message-highlight {
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 3.8vw, 1.72rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-ivory);
+  padding-top: 0.35rem;
+}
+
+.venue-name {
+  font-style: italic;
+  color: #f3c1c8;
+  border-bottom: 1px solid rgba(220, 76, 98, 0.5);
+  padding-bottom: 2px;
+}
+
+/* Schedule & Countdown Card */
+.schedule-card {
+  margin-top: 0.75rem;
+  width: 100%;
+  max-width: 440px;
+  padding: 1.5rem 1.75rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    155deg,
+    rgba(33, 7, 14, 0.72) 0%,
+    rgba(16, 4, 8, 0.85) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.82),
+    0 0 35px -12px rgba(196, 54, 75, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.schedule-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.schedule-badge {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+}
+
+.schedule-datetime {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3.6vw, 1.5rem);
+  font-style: italic;
+  color: var(--text-ivory);
+  letter-spacing: 0.02em;
+}
+
+.countdown-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2.2vw, 0.95rem);
+  width: 100%;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(196, 54, 75, 0.18);
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 54px;
+}
+
+.countdown-number {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 4.8vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text-ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  margin-top: 0.25rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.countdown-colon {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--crimson-soft);
+  opacity: 0.7;
+  transform: translateY(-8px);
+}
+
+/* ==========================================================================
+   4. Pergunta & Botões Lado a Lado
+   ========================================================================== */
+
+.question-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 4.2vh, 2.75rem);
+  padding-top: 0.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.question-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5.8vw, 2.75rem);
+  font-weight: 500;
+  color: var(--text-ivory);
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+}
+
+.actions-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.85rem, 3vw, 1.5rem);
+  width: 100%;
+  min-height: 62px;
+  position: relative;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  padding: 0 clamp(1.25rem, 4vw, 2.15rem);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: clamp(0.82rem, 2.5vw, 0.94rem);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  outline: none;
+}
+
+/* Botão SIM */
+.btn-yes {
+  background: linear-gradient(135deg, #b8293f 0%, #871628 55%, #660e1c 100%);
+  color: var(--text-ivory);
+  border: 1px solid rgba(235, 110, 128, 0.48);
+  box-shadow:
+    0 14px 36px -8px rgba(184, 41, 63, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  overflow: hidden;
+  z-index: 10;
+  transition:
+    transform 0.35s var(--ease-luxury),
+    box-shadow 0.35s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury),
+    background 0.35s var(--ease-luxury);
+}
+
+.btn-yes-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.22),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-yes:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: rgba(248, 150, 165, 0.8);
+  box-shadow:
+    0 20px 44px -6px rgba(201, 50, 74, 0.72),
+    0 0 25px rgba(220, 76, 98, 0.35);
+}
+
+.btn-yes:hover .btn-yes-shimmer {
+  left: 140%;
+}
+
+.btn-yes:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.btn-yes-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Slot & Botão NÃO */
+.btn-no-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 128px;
+  height: 54px;
+}
+
+.btn-no {
+  background: rgba(26, 7, 12, 0.78);
+  color: var(--text-champagne);
+  border: 1px solid rgba(196, 54, 75, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.75);
+  z-index: 25;
+  transition:
+    left 0.36s var(--ease-luxury),
+    top 0.36s var(--ease-luxury),
+    transform 0.28s var(--ease-luxury),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+  touch-action: none;
+}
+
+.btn-no.is-escaping {
+  position: fixed;
+  margin: 0;
+}
+
+/* ==========================================================================
+   Confirmation Screen (Overlay on clicking SIM)
+   ========================================================================== */
+
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 35%, rgba(36, 7, 14, 0.94) 0%, rgba(7, 2, 4, 0.98) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.85s var(--ease-luxury), visibility 0.85s var(--ease-luxury);
+}
+
+.confirmation-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.hearts-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.confirmation-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(2.5rem, 6vh, 4rem) clamp(1.75rem, 5vw, 3.25rem);
+  border-radius: 26px;
+  background: linear-gradient(
+    160deg,
+    rgba(34, 8, 15, 0.82) 0%,
+    rgba(16, 4, 8, 0.9) 100%
+  );
+  border: 1px solid rgba(220, 76, 98, 0.34);
+  box-shadow:
+    0 35px 90px -15px rgba(0, 0, 0, 0.92),
+    0 0 70px -15px rgba(196, 54, 75, 0.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.65rem;
+  transform: translateY(24px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.9s var(--ease-luxury) 0.12s, opacity 0.9s var(--ease-luxury) 0.12s;
+}
+
+.confirmation-overlay.is-active .confirmation-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.confirmation-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.crest-line {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--crimson-soft), transparent);
+}
+
+.crest-heart {
+  font-size: 1.5rem;
+  display: inline-block;
+  animation: gentleHeartbeat 2.4s ease-in-out infinite;
+}
+
+@keyframes gentleHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.14);
+  }
+  36% {
+    transform: scale(0.98);
+  }
+  54% {
+    transform: scale(1.08);
+  }
+}
+
+.confirmation-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--crimson-bright);
+}
+
+.confirmation-message {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-ivory);
+  letter-spacing: 0.01em;
+}
+
+.confirmation-details {
+  margin-top: 0.75rem;
+  padding-top: 1.65rem;
+  width: 100%;
+  border-top: 1px solid rgba(196, 54, 75, 0.2);
+  display: flex;
+   flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem 1.75rem;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.detail-value {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text-champagne);
+}
+
+.detail-link {
+  text-decoration: none;
+  border-bottom: 1px solid rgba(220, 76, 98, 0.45);
+  padding-bottom: 2px;
+  transition: color 0.3s var(--ease-luxury), border-color 0.3s var(--ease-luxury),
+    transform 0.3s var(--ease-luxury);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.detail-link:hover {
+  color: var(--text-ivory);
+  border-color: var(--crimson-bright);
+  transform: translateY(-1px);
+}
+
+.detail-separator {
+  color: var(--crimson-soft);
+  opacity: 0.6;
+}
+
+.btn-back {
+  margin-top: 0.5rem;
+  padding: 0.65rem 1.45rem;
+  border-radius: 999px;
+  background: rgba(26, 7, 12, 0.65);
+  border: 1px solid rgba(196, 54, 75, 0.28);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color 0.3s var(--ease-luxury),
+    border-color 0.3s var(--ease-luxury),
+    background 0.3s var(--ease-luxury),
+    transform 0.3s var(--ease-luxury);
+}
+
+.btn-back:hover {
+  color: var(--text-ivory);
+  border-color: var(--border-highlight);
+  background: rgba(196, 54, 75, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Mobile Responsiveness & Touch Refinements (Mobile-First Luxury Polish)
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  .invitation-wrapper {
+    padding-top: calc(2rem + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+    padding-left: calc(1.1rem + env(safe-area-inset-left, 0px));
+    padding-right: calc(1.1rem + env(safe-area-inset-right, 0px));
+  }
+
+  .invitation-card {
+    gap: 2.35rem;
+  }
+
+  .intro-section {
+    gap: 0.65rem;
+  }
+
+  .ornament-line {
+    width: 26px;
+  }
+
+  .eyebrow-text {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    padding: 0.42rem 0.95rem;
+  }
+
+  .photo-frame {
+    max-width: 340px;
+    padding: 7px;
+    border-radius: 18px;
+  }
+
+  .photo-inner,
+  .couple-photo {
+    border-radius: 12px;
+  }
+
+  .message-section {
+    gap: 1.45rem;
+  }
+
+  .love-title {
+    font-size: clamp(2.25rem, 9.5vw, 2.85rem);
+  }
+
+  .message-body {
+    gap: 1.15rem;
+    padding: 0 0.2rem;
+  }
+
+  .message-paragraph {
+    font-size: 1rem;
+    line-height: 1.72;
+  }
+
+  .message-highlight {
+    font-size: 1.32rem;
+    line-height: 1.45;
+  }
+
+  /* Schedule & Countdown optimized for Mobile Screen */
+  .schedule-card {
+    padding: 1.25rem 1rem;
+    border-radius: 18px;
+    gap: 1rem;
+  }
+
+  .schedule-badge {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+  }
+
+  .schedule-datetime {
+    font-size: 1.22rem;
+  }
+
+  .countdown-grid {
+    gap: 0.38rem;
+    padding-top: 0.85rem;
+  }
+
+  .countdown-unit {
+    min-width: 56px;
+    padding: 0.45rem 0.35rem;
+    border-radius: 10px;
+    background: rgba(196, 54, 75, 0.08);
+    border: 1px solid rgba(196, 54, 75, 0.16);
+  }
+
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+
+  .countdown-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+  }
+
+  .countdown-colon {
+    font-size: 1.15rem;
+    transform: translateY(-2px);
+  }
+
+  /* Question & Side-by-Side Touch Buttons */
+  .question-section {
+    gap: 1.65rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .question-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.25rem);
+  }
+
+  .actions-row {
+    gap: 0.7rem;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn {
+    height: 50px;
+    padding: 0 1.2rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+  }
+
+  .btn-no-slot {
+    min-width: 110px;
+    height: 50px;
+  }
+
+  /* Confirmation Screen Mobile Polish */
+  .confirmation-overlay {
+    padding: calc(1.1rem + env(safe-area-inset-top, 0px)) 1rem
+      calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
+  }
+
+  .confirmation-card {
+    padding: 2rem 1.35rem;
+    border-radius: 22px;
+    gap: 1.25rem;
+    margin: auto 0;
+  }
+
+  .confirmation-message {
+    font-size: clamp(1.55rem, 6.5vw, 1.95rem);
+    line-height: 1.35;
+  }
+
+  .confirmation-details {
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-top: 1.2rem;
+    margin-top: 0.25rem;
+  }
+
+  .detail-separator {
+    display: none;
+  }
+
+  .detail-value {
+    font-size: 1.14rem;
+  }
+
+  .btn-back {
+    margin-top: 0.35rem;
+    width: 100%;
+    max-width: 240px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Extra-compact phones (320px - 375px width) */
+@media (max-width: 375px) {
+  .invitation-wrapper {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .countdown-unit {
+    min-width: 48px;
+    padding: 0.4rem 0.25rem;
+  }
+
+  .countdown-number {
+    font-size: 1.32rem;
+  }
+
+  .btn {
+    height: 46px;
+    padding: 0 0.95rem;
+    font-size: 0.73rem;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-no-slot {
+    min-width: 98px;
+    height: 46px;
+  }
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070204" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Um Convite Especial — Bianca ❤️</title>
+
+  <!-- Google Fonts: Editorial Serif + Modern Geometric Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Ambient luxury lighting & subtle texture -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--top"></div>
+    <div class="ambient-glow ambient-glow--center"></div>
+    <div class="ambient-glow ambient-glow--bottom"></div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Main Invitation Container -->
+  <main class="invitation-wrapper" id="invitationContent">
+    <article class="invitation-card">
+
+      <!-- 1. Introdução -->
+      <header class="intro-section reveal-item" style="--delay: 0.1s">
+        <span class="ornament-line" aria-hidden="true"></span>
+        <p class="eyebrow-text">UM CONVITE ESPECIAL ❤️</p>
+        <span class="ornament-line" aria-hidden="true"></span>
+      </header>
+
+      <!-- 2. Fotografia -->
+      <section class="photo-section reveal-item" style="--delay: 0.28s" aria-label="Fotografia do casal">
+        <div class="photo-frame" id="photoFrame">
+          <div class="photo-frame-glow" aria-hidden="true"></div>
+          <div class="photo-inner">
+            <img id="couplePhoto" class="couple-photo" src="nos.png" alt="Nossa foto juntos" decoding="async" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Mensagem -->
+      <section class="message-section reveal-item" style="--delay: 0.46s">
+        <h1 class="love-title">Bianca, meu amor.</h1>
+
+        <div class="divider-signature" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-diamond">◆</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="message-body">
+          <p class="message-paragraph message-lead">
+            Tenho uma pergunta muito especial para te fazer...
+          </p>
+          <p class="message-paragraph">
+            Que tal uma noite só nossa, um jantar especial e muitos momentos juntos?
+          </p>
+          <p class="message-paragraph message-highlight">
+            Quero te convidar para jantar comigo no <span class="venue-name">Barbina</span>. ❤️
+          </p>
+        </div>
+
+        <!-- Data, Horário & Contagem Regressiva -->
+        <div class="schedule-card" aria-label="Data, horário e contagem regressiva do jantar">
+          <div class="schedule-header">
+            <span class="schedule-badge">DATA &amp; HORÁRIO</span>
+            <p class="schedule-datetime">07 de Novembro de 2026 • 20:00h</p>
+          </div>
+
+          <div class="countdown-grid" id="countdownTimer" role="timer" aria-live="polite">
+            <div class="countdown-unit">
+              <span class="countdown-number" id="cdDays">00</span>
+              <span class="countdown-label">Dias</span>
+            </div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-number" id="cdHours">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-number" id="cdMinutes">00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <span class="countdown-colon" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-number" id="cdSeconds">00</span>
+              <span class="countdown-label">Seg</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Pergunta & Interatividade -->
+      <section class="question-section reveal-item" style="--delay: 0.64s" id="questionSection">
+        <h2 class="question-title">Você aceita sair comigo?</h2>
+
+        <div class="actions-row" id="actionsRow">
+          <button type="button" class="btn btn-yes" id="btnYes">
+            <span class="btn-yes-shimmer" aria-hidden="true"></span>
+            <span class="btn-yes-label">❤️ SIM, ACEITO!</span>
+          </button>
+
+          <div class="btn-no-slot" id="btnNoSlot">
+            <button type="button" class="btn btn-no" id="btnNo">
+              <span>NÃO 🙈</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Confirmation Overlay (Shown on clicking SIM) -->
+  <section class="confirmation-overlay" id="confirmationOverlay" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="confirmationHeading">
+    <canvas id="heartsCanvas" class="hearts-canvas" aria-hidden="true"></canvas>
+
+    <div class="confirmation-card">
+      <div class="confirmation-crest" aria-hidden="true">
+        <span class="crest-line"></span>
+        <span class="crest-heart">❤️</span>
+        <span class="crest-line"></span>
+      </div>
+
+      <p class="confirmation-eyebrow">CONVITE CONFIRMADO</p>
+
+      <h2 class="confirmation-message" id="confirmationHeading">
+        Eu sabia! ❤️ Mal posso esperar para essa noite com você!
+      </h2>
+
+      <div class="confirmation-details">
+        <div class="detail-item">
+          <span class="detail-label">DESTINO</span>
+          <a href="https://www.google.com/maps/place/barbina/data=!4m2!3m1!1s0x94c74558fcbab695:0xb3e67969dae48562?sa=X&ved=1t:242&ictx=111"
+            target="_blank" rel="noopener noreferrer" class="detail-value detail-link">
+            Restaurante Barbina ↗
+          </a>
+        </div>
+        <span class="detail-separator" aria-hidden="true">•</span>
+        <div class="detail-item">
+          <span class="detail-label">DATA &amp; HORÁRIO</span>
+          <span class="detail-value">07/11/2026 às 20:00h</span>
+        </div>
+        <span class="detail-separator" aria-hidden="true">•</span>
+        <div class="detail-item">
+          <span class="detail-label">RESERVA</span>
+          <span class="detail-value">Uma noite só nossa</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-back" id="btnBack">
+        ← Voltar ao convite
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
