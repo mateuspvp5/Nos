@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#070204" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Um Convite Especial — Bianca ❤️</title>
+  <title>Nossa Trajetória — Bianca ❤️</title>
 
   <!-- Google Fonts: Editorial Serif + Modern Geometric Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,6 +20,11 @@
 </head>
 
 <body>
+  <!-- Scroll Progress Bar -->
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress__bar" id="readingProgressBar"></div>
+  </div>
+
   <!-- Ambient luxury lighting & subtle texture -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-glow ambient-glow--top"></div>
@@ -28,30 +33,30 @@
     <div class="ambient-vignette"></div>
   </div>
 
-  <!-- Main Invitation Container -->
-  <main class="invitation-wrapper" id="invitationContent">
-    <article class="invitation-card">
+  <!-- Main Story Container -->
+  <main class="story-wrapper" id="storyContent">
 
-      <!-- 1. Introdução -->
-      <header class="intro-section reveal-item" style="--delay: 0.1s">
+    <!-- =====================================================================
+         HERO / CAPA DA TRAJETÓRIA
+         ===================================================================== -->
+    <header class="hero-section">
+      <div class="intro-section reveal-item" style="--delay: 0.1s">
         <span class="ornament-line" aria-hidden="true"></span>
-        <p class="eyebrow-text">UM CONVITE ESPECIAL ❤️</p>
+        <p class="eyebrow-text">NOSSA TRAJETÓRIA ❤️</p>
         <span class="ornament-line" aria-hidden="true"></span>
-      </header>
+      </div>
 
-      <!-- 2. Fotografia -->
-      <section class="photo-section reveal-item" style="--delay: 0.28s" aria-label="Fotografia do casal">
-        <div class="photo-frame" id="photoFrame">
+      <div class="hero-photo-wrap reveal-item" style="--delay: 0.25s">
+        <div class="photo-frame photo-frame--hero" data-lightbox="nos.png" data-caption="O começo de tudo o que estamos construindo juntos ❤️">
           <div class="photo-frame-glow" aria-hidden="true"></div>
           <div class="photo-inner">
-            <img id="couplePhoto" class="couple-photo" src="nos.png" alt="Nossa foto juntos" decoding="async" />
+            <img class="couple-photo" src="nos.png" alt="Nossa foto juntos" decoding="async" />
           </div>
         </div>
-      </section>
+      </div>
 
-      <!-- 3. Mensagem -->
-      <section class="message-section reveal-item" style="--delay: 0.46s">
-        <h1 class="love-title">Bianca, meu amor.</h1>
+      <div class="hero-text reveal-item" style="--delay: 0.42s">
+        <h1 class="love-title">Bianca, minha história favorita.</h1>
 
         <div class="divider-signature" aria-hidden="true">
           <span class="divider-line"></span>
@@ -59,71 +64,358 @@
           <span class="divider-line"></span>
         </div>
 
-        <div class="message-body">
-          <p class="message-paragraph message-lead">
-            Tenho uma pergunta muito especial para te fazer...
+        <p class="hero-lead">
+          Cada encontro, cada risada, cada perrengue e cada detalhe que transformou o nosso caminho
+          no lugar onde eu mais amo estar.
+        </p>
+
+        <a href="#capitulo-01" class="scroll-cue" aria-label="Começar a ler nossa história">
+          <span>Reviver nossos momentos</span>
+          <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         LINHA DO TEMPO ROMÂNTICA (TEXTO + FOTOS LADO A LADO)
+         ===================================================================== -->
+    <section class="timeline-section" aria-label="Linha do tempo do nosso relacionamento">
+      <div class="timeline-spine" aria-hidden="true"></div>
+
+      <!-- Capítulo 01: O Primeiro Date & Assuntos Sem Fim -->
+      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-01">
+        <div class="chapter-node" aria-hidden="true"><span>01</span></div>
+        <div class="chapter-card chapter-card--wide">
+          <div class="chapter-meta">
+            <span class="chapter-tag">O COMEÇO DE TUDO</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Primeiro Date</span>
+          </div>
+          <h2 class="chapter-title">A melhor conversa que já tive na vida</h2>
+          <p class="chapter-body">
+            Foi ali que tudo começou. Nosso primeiro date teve a melhor conversa que já tive com alguém na vida —
+            os assuntos simplesmente não acabavam, o tempo parecia passar diferente e eu só queria que aquela noite
+            não tivesse fim. Foi também quando me apaixonei no seu beijo (ps: não tiramos foto naquele dia, mas ele
+            ficou guardado para sempre em mim).
           </p>
-          <p class="message-paragraph">
-            Que tal uma noite só nossa, um jantar especial e muitos momentos juntos?
+          <div class="chapter-highlight">
+            <span class="highlight-icon" aria-hidden="true">✦</span>
+            <span>Memória gravada antes mesmo da primeira foto</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Capítulo 02: Cervisa, Primeira Cerveja & Bola -->
+      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-02">
+        <div class="chapter-node" aria-hidden="true"><span>02</span></div>
+        <div class="chapter-card chapter-card--wide">
+          <div class="chapter-meta">
+            <span class="chapter-tag">PRIMEIROS PASSOS</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Cervisa &amp; Bola</span>
+          </div>
+          <h2 class="chapter-title">Nosso primeiro jantar, primeira cerveja e a ida ao Bola</h2>
+          <p class="chapter-body">
+            Nosso primeiro jantar juntos no <strong>Cervisa</strong>, brindando com a nossa primeira cerveja juntos,
+            e logo depois o nosso primeiro dia indo no <strong>Bola</strong>. Bastou estar do seu lado para perceber
+            que qualquer programa simples virava um dos meus momentos favoritos da semana.
           </p>
-          <p class="message-paragraph message-highlight">
-            Quero te convidar para jantar comigo no <span class="venue-name">Barbina</span>. ❤️
+        </div>
+      </article>
+
+      <!-- Capítulo 03: Date do Cinema & Plot do Final -->
+      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-03">
+        <div class="chapter-node" aria-hidden="true"><span>03</span></div>
+        <div class="chapter-card chapter-card--wide">
+          <div class="chapter-meta">
+            <span class="chapter-tag">NOITE DE FILME</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Cinema</span>
+          </div>
+          <h2 class="chapter-title">A melhor companhia e o plot acertado</h2>
+          <p class="chapter-body">
+            Nosso date no cinema foi a prova de que você é a melhor presença que eu já tive para assistir a um filme.
+            E o melhor nem foi só o filme em si, mas nós dois debatendo cada detalhe depois da sessão — com direito
+            a eu acertando o plot do final e adorando ver a sua reação.
+          </p>
+        </div>
+      </article>
+
+      <!-- Capítulo 04: Show do Hungria (Foto + Texto) -->
+      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-04">
+        <div class="chapter-node" aria-hidden="true"><span>04</span></div>
+
+        <div class="chapter-media">
+          <div class="photo-frame photo-frame--story"
+            data-lightbox="fotos/show-hungria.jpeg"
+            data-caption="Dia do show do Hungria, em que me apaixonei de novo pelo seu beijo (ps: não tiramos fotos no primeiro dia que me apaixonei no seu beijo).">
+            <div class="photo-frame-glow" aria-hidden="true"></div>
+            <div class="photo-inner">
+              <img class="couple-photo" src="fotos/show-hungria.jpeg" alt="Nós dois no show do Hungria" loading="lazy" decoding="async" />
+            </div>
+            <p class="photo-caption">“Dia do Hungria que eu me apaixonei de novo pelo seu beijo”</p>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-meta">
+            <span class="chapter-tag">MÚSICA &amp; PAIXÃO</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Show do Hungria</span>
+          </div>
+          <h2 class="chapter-title">Me apaixonei de novo pelo seu beijo</h2>
+          <p class="chapter-body">
+            Nosso encontro no <strong>show do Hungria</strong> teve uma energia única. No meio da música e da multidão,
+            parecia que só existia a gente ali — foi o dia em que eu me apaixonei de novo pelo seu beijo e tive ainda
+            mais certeza do quanto eu queria viver tudo com você.
+          </p>
+        </div>
+      </article>
+
+      <!-- Capítulo 05: Barça Bar — O Sorriso & Uma das Melhores Noites (Galeria 2 fotos + Texto) -->
+      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-05">
+        <div class="chapter-node" aria-hidden="true"><span>05</span></div>
+
+        <div class="chapter-media">
+          <div class="gallery-frame" data-gallery="barca">
+            <div class="photo-frame photo-frame--story"
+              data-lightbox="fotos/barca-bar-sorriso.jpeg"
+              data-caption="Dia que me apaixonei no seu sorriso (fomos no Barça Bar).">
+              <div class="photo-frame-glow" aria-hidden="true"></div>
+              <div class="photo-inner">
+                <img class="couple-photo gallery-img is-active"
+                  src="fotos/barca-bar-sorriso.jpeg"
+                  data-caption="Dia que me apaixonei no seu sorriso (fomos no Barça Bar)."
+                  alt="Bianca sorrindo no Barça Bar" loading="lazy" decoding="async" />
+                <img class="couple-photo gallery-img"
+                  src="fotos/barca-bar-2.jpeg"
+                  data-caption="Dia do Barça Bar também — uma das melhores noites com você."
+                  alt="Uma das melhores noites juntos no Barça Bar" loading="lazy" decoding="async" />
+              </div>
+              <div class="gallery-controls">
+                <button type="button" class="gallery-btn gallery-prev" aria-label="Foto anterior">‹</button>
+                <div class="gallery-dots" aria-label="Selecionar foto">
+                  <button type="button" class="gallery-dot is-active" data-index="0" aria-label="Foto 1"></button>
+                  <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
+                </div>
+                <button type="button" class="gallery-btn gallery-next" aria-label="Próxima foto">›</button>
+              </div>
+              <p class="photo-caption gallery-caption">“Dia que me apaixonei no seu sorriso (fomos no Barça Bar)”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-meta">
+            <span class="chapter-tag">NOITE INESQUECÍVEL</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Barça Bar</span>
+          </div>
+          <h2 class="chapter-title">O dia em que me apaixonei pelo seu sorriso</h2>
+          <p class="chapter-body">
+            No <strong>Barça Bar</strong>, entre olhares e risadas, eu me apaixonei de vez pelo seu sorriso.
+            Foi uma das melhores noites com você — daquelas em que a gente esquece do relógio e só aproveita
+            a felicidade leve de estar junto.
+          </p>
+          <p class="chapter-hint">Use as setinhas na foto para ver os 2 registros dessa noite ✨</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 06: Barzinho do Seu Bento -->
+      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-06">
+        <div class="chapter-node" aria-hidden="true"><span>06</span></div>
+        <div class="chapter-card chapter-card--wide">
+          <div class="chapter-meta">
+            <span class="chapter-tag">SINTONIA PERFEITA</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Barzinho do Seu Bento</span>
+          </div>
+          <h2 class="chapter-title">Pagodinho, porção e risadas soltas</h2>
+          <p class="chapter-body">
+            Nosso date no <strong>barzinho do Seu Bento</strong> foi a nossa cara: pagodinho tocando, porção na mesa
+            e nós dois curtindo sem pressa nenhuma. Cada momento simples ao seu lado tem gosto de festa.
+          </p>
+        </div>
+      </article>
+
+      <!-- Capítulo 07: O Casamento, A Chuva, A Rosa & O Vestido Azul (Foto + Texto) -->
+      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-07">
+        <div class="chapter-node" aria-hidden="true"><span>07</span></div>
+
+        <div class="chapter-media">
+          <div class="photo-frame photo-frame--story"
+            data-lightbox="fotos/casamento-azul.jpeg"
+            data-caption="Dia do casamento: nossa lembrança da chuva e o dia em que me apaixonei pelo seu azul.">
+            <div class="photo-frame-glow" aria-hidden="true"></div>
+            <div class="photo-inner">
+              <img class="couple-photo" src="fotos/casamento-azul.jpeg" alt="Bianca com vestido azul no dia do casamento" loading="lazy" decoding="async" />
+            </div>
+            <p class="photo-caption">“Nossa lembrança da chuva e o dia que eu apaixonei pelo seu azul”</p>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-meta">
+            <span class="chapter-tag">PRIMEIRO PERRENGUE &amp; ROMANCE</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Casamento</span>
+          </div>
+          <h2 class="chapter-title">Chuva na volta, a primeira rosa e você de azul</h2>
+          <p class="chapter-body">
+            Nosso primeiro perrengue juntos aconteceu no dia do casamento, quando caiu aquela chuva bem na hora de
+            voltarmos. Mas nada apagou o brilho daquele dia: foi quando te dei a <strong>minha primeira rosa</strong>
+            e fiquei completamente sem palavras ao te ver tão <strong>estonteante naquele vestido azul</strong>.
+          </p>
+        </div>
+      </article>
+
+      <!-- Capítulo 08: Primeira Viagem para São Pedro -->
+      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-08">
+        <div class="chapter-node" aria-hidden="true"><span>08</span></div>
+        <div class="chapter-card chapter-card--wide">
+          <div class="chapter-meta">
+            <span class="chapter-tag">NA ESTRADA JUNTOS</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">São Pedro</span>
+          </div>
+          <h2 class="chapter-title">Nossa primeira viagem juntos</h2>
+          <p class="chapter-body">
+            Pegar a estrada indo para <strong>São Pedro</strong> na nossa primeira viagem juntos foi mágico.
+            A trilha sonora, a paisagem, a sensação de descobrir novos lugares de mãos dadas — tudo com você tem
+            um sabor de aventura e paz ao mesmo tempo.
+          </p>
+        </div>
+      </article>
+
+      <!-- Capítulo 09: O Café da Manhã Especial (Galeria 4 fotos + Texto) -->
+      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-09">
+        <div class="chapter-node" aria-hidden="true"><span>09</span></div>
+
+        <div class="chapter-media">
+          <div class="gallery-frame" data-gallery="cafe">
+            <div class="photo-frame photo-frame--story"
+              data-lightbox="fotos/cafe-manha-especial.jpeg"
+              data-caption="Dia do café da manhã com a pessoa mais especial que conheço — dia que me apaixonei completo em você.">
+              <div class="photo-frame-glow" aria-hidden="true"></div>
+              <div class="photo-inner">
+                <img class="couple-photo gallery-img is-active"
+                  src="fotos/cafe-manha-especial.jpeg"
+                  data-caption="Dia do café da manhã com a pessoa mais especial que conheço — dia que me apaixonei completo em você."
+                  alt="Café da manhã especial juntos" loading="lazy" decoding="async" />
+                <img class="couple-photo gallery-img"
+                  src="fotos/cafe-manha-1.jpeg"
+                  data-caption="Dia do café da manhã — cada instante dessa manhã."
+                  alt="Café da manhã juntos - foto 2" loading="lazy" decoding="async" />
+                <img class="couple-photo gallery-img"
+                  src="fotos/cafe-manha-2.jpeg"
+                  data-caption="Dia do café da manhã — olhares e carinho."
+                  alt="Café da manhã juntos - foto 3" loading="lazy" decoding="async" />
+                <img class="couple-photo gallery-img"
+                  src="fotos/cafe-manha-3.jpeg"
+                  data-caption="Dia do café da manhã — momentos que aquecem o coração."
+                  alt="Café da manhã juntos - foto 4" loading="lazy" decoding="async" />
+              </div>
+              <div class="gallery-controls">
+                <button type="button" class="gallery-btn gallery-prev" aria-label="Foto anterior">‹</button>
+                <div class="gallery-dots" aria-label="Selecionar foto">
+                  <button type="button" class="gallery-dot is-active" data-index="0" aria-label="Foto 1"></button>
+                  <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
+                  <button type="button" class="gallery-dot" data-index="2" aria-label="Foto 3"></button>
+                  <button type="button" class="gallery-dot" data-index="3" aria-label="Foto 4"></button>
+                </div>
+                <button type="button" class="gallery-btn gallery-next" aria-label="Próxima foto">›</button>
+              </div>
+              <p class="photo-caption gallery-caption">“Dia que me apaixonei completo em você”</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-meta">
+            <span class="chapter-tag">MANHÃ DE CARINHO</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Café da Manhã</span>
+          </div>
+          <h2 class="chapter-title">O dia em que me apaixonei por completo em você</h2>
+          <p class="chapter-body">
+            Um café da manhã ao lado da <strong>pessoa mais especial que conheço</strong>. Entre sorrisos calmos e
+            aquele jeito único seu de fazer tudo parecer lar, foi exatamente ali que eu me apaixonei por completo
+            em você.
+          </p>
+          <p class="chapter-hint">Navegue pelas 4 fotos dessa manhã especial ✨</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 10: Família, Amigos & A Careta Mais Linda (Foto + Texto) -->
+      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-10">
+        <div class="chapter-node" aria-hidden="true"><span>10</span></div>
+
+        <div class="chapter-media">
+          <div class="photo-frame photo-frame--story"
+            data-lightbox="fotos/careta-wallpaper.jpeg"
+            data-caption="Melhor foto de wallpaper: a careta mais linda que já vi na vida sendo a sua.">
+            <div class="photo-frame-glow" aria-hidden="true"></div>
+            <div class="photo-inner">
+              <img class="couple-photo" src="fotos/careta-wallpaper.jpeg" alt="A careta mais linda para wallpaper" loading="lazy" decoding="async" />
+            </div>
+            <p class="photo-caption">“Melhor foto de wallpaper: a careta mais linda que já vi na vida”</p>
+          </div>
+        </div>
+
+        <div class="chapter-card">
+          <div class="chapter-meta">
+            <span class="chapter-tag">MUNDO COMPARTILHADO</span>
+            <span class="chapter-dot" aria-hidden="true">•</span>
+            <span class="chapter-place">Família &amp; Amigos</span>
+          </div>
+          <h2 class="chapter-title">Conhecendo o seu mundo — e amando cada detalhe</h2>
+          <p class="chapter-body">
+            O primeiro dia conhecendo sua família, seus amigos e te conhecendo ainda melhor foi muito especial para mim.
+            Ver você rodeada de quem ama só aumentou a minha admiração por quem você é — inclusive nos momentos mais
+            espontâneos, como essa careta que virou a minha foto de wallpaper favorita na vida.
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <!-- =====================================================================
+         ENCERRAMENTO ROMÂNTICO & INTERAÇÃO FINAL
+         ===================================================================== -->
+    <footer class="finale-section scroll-reveal" id="finaleSection">
+      <div class="finale-card">
+        <div class="divider-signature" aria-hidden="true">
+          <span class="divider-line"></span>
+          <span class="divider-diamond">◆</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <p class="finale-eyebrow">ATÉ AQUI — E PARA TODO O SEMPRE</p>
+        <h2 class="finale-title">Esse é só um pouco da nossa história até agora...</h2>
+        <p class="finale-text">
+          Obrigado por cada conversa sem fim, por cada risada, por cada abraço na chuva e por ser exatamente
+          quem você é comigo. Ainda temos um livro inteiro pela frente para escrever juntos.
+        </p>
+
+        <div class="finale-declaration" aria-label="Declaração para Bianca">
+          <p class="finale-declaration__badge">COM AMOR E RESPONSABILIDADE AFETIVA</p>
+          <p class="finale-declaration__body">
+            Bianca 
+            <strong>você é realmente única para mim</strong>. O meu coração — ele é inteiro seu. Tenho plena consciência,
+            verdade e responsabilidade afetiva pelo que sinto por você. Eu escolho você todos os dias, para
+            cuidar do nosso amor e fazer você se sentir segura, amada e insubstituível.
           </p>
         </div>
 
-        <!-- Data, Horário & Contagem Regressiva -->
-        <div class="schedule-card" aria-label="Data, horário e contagem regressiva do jantar">
-          <div class="schedule-header">
-            <span class="schedule-badge">DATA &amp; HORÁRIO</span>
-            <p class="schedule-datetime">07 de Novembro de 2026 • 20:00h</p>
-          </div>
+        <button type="button" class="btn btn-yes" id="btnCelebrate">
+          <span class="btn-yes-shimmer" aria-hidden="true"></span>
+          <span class="btn-yes-label">❤️ EU TE AMO, BIANCA!</span>
+        </button>
+      </div>
+    </footer>
 
-          <div class="countdown-grid" id="countdownTimer" role="timer" aria-live="polite">
-            <div class="countdown-unit">
-              <span class="countdown-number" id="cdDays">00</span>
-              <span class="countdown-label">Dias</span>
-            </div>
-            <span class="countdown-colon" aria-hidden="true">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-number" id="cdHours">00</span>
-              <span class="countdown-label">Horas</span>
-            </div>
-            <span class="countdown-colon" aria-hidden="true">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-number" id="cdMinutes">00</span>
-              <span class="countdown-label">Min</span>
-            </div>
-            <span class="countdown-colon" aria-hidden="true">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-number" id="cdSeconds">00</span>
-              <span class="countdown-label">Seg</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Pergunta & Interatividade -->
-      <section class="question-section reveal-item" style="--delay: 0.64s" id="questionSection">
-        <h2 class="question-title">Você aceita sair comigo?</h2>
-
-        <div class="actions-row" id="actionsRow">
-          <button type="button" class="btn btn-yes" id="btnYes">
-            <span class="btn-yes-shimmer" aria-hidden="true"></span>
-            <span class="btn-yes-label">❤️ SIM, ACEITO!</span>
-          </button>
-
-          <div class="btn-no-slot" id="btnNoSlot">
-            <button type="button" class="btn btn-no" id="btnNo">
-              <span>NÃO 🙈</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-    </article>
   </main>
 
-  <!-- Confirmation Overlay (Shown on clicking SIM) -->
+  <!-- Celebration Overlay (Shown on clicking final button) -->
   <section class="confirmation-overlay" id="confirmationOverlay" aria-hidden="true" role="dialog" aria-modal="true"
     aria-labelledby="confirmationHeading">
     <canvas id="heartsCanvas" class="hearts-canvas" aria-hidden="true"></canvas>
@@ -135,37 +427,43 @@
         <span class="crest-line"></span>
       </div>
 
-      <p class="confirmation-eyebrow">CONVITE CONFIRMADO</p>
+      <p class="confirmation-eyebrow">NOSSA HISTÓRIA CONTINUA</p>
 
       <h2 class="confirmation-message" id="confirmationHeading">
-        Eu sabia! ❤️ Mal posso esperar para essa noite com você!
+        Cada capítulo com você é o meu favorito. Que venham todos os próximos ao seu lado! ❤️
       </h2>
 
       <div class="confirmation-details">
         <div class="detail-item">
-          <span class="detail-label">DESTINO</span>
-          <a href="https://www.google.com/maps/place/barbina/data=!4m2!3m1!1s0x94c74558fcbab695:0xb3e67969dae48562?sa=X&ved=1t:242&ictx=111"
-            target="_blank" rel="noopener noreferrer" class="detail-value detail-link">
-            Restaurante Barbina ↗
-          </a>
+          <span class="detail-label">COMEÇO</span>
+          <span class="detail-value">Conversa sem fim</span>
         </div>
         <span class="detail-separator" aria-hidden="true">•</span>
         <div class="detail-item">
-          <span class="detail-label">DATA &amp; HORÁRIO</span>
-          <span class="detail-value">07/11/2026 às 20:00h</span>
+          <span class="detail-label">MEMÓRIAS</span>
+          <span class="detail-value">Incontáveis momentos</span>
         </div>
         <span class="detail-separator" aria-hidden="true">•</span>
         <div class="detail-item">
-          <span class="detail-label">RESERVA</span>
-          <span class="detail-value">Uma noite só nossa</span>
+          <span class="detail-label">FUTURO</span>
+          <span class="detail-value">Sempre nós dois</span>
         </div>
       </div>
 
       <button type="button" class="btn-back" id="btnBack">
-        ← Voltar ao convite
+        ← Voltar à nossa história
       </button>
     </div>
   </section>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar foto">✕</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
 
   <script src="script.js"></script>
 </body>
