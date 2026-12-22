@@ -4,780 +4,1260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070204" />
+  <meta name="theme-color" content="#0b0306" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Nossa Trajetória — Bianca ❤️</title>
+  <title>Nossa Trajetória — O Livro de Nós Dois ❤️</title>
 
-  <!-- Google Fonts: Editorial Serif + Modern Geometric Sans -->
+  <!-- Google Fonts: Editorial Serif, Handwritten Script & Modern Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <!-- Scroll Progress Bar -->
-  <div class="reading-progress" aria-hidden="true">
-    <div class="reading-progress__bar" id="readingProgressBar"></div>
-  </div>
-
-  <!-- Ambient luxury lighting & subtle texture -->
+  <!-- Ambient Candlelight & Velvet Desk Backdrop -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-glow ambient-glow--top"></div>
     <div class="ambient-glow ambient-glow--center"></div>
     <div class="ambient-glow ambient-glow--bottom"></div>
+    <div class="ambient-particles" id="ambientParticles"></div>
     <div class="ambient-vignette"></div>
   </div>
 
-  <!-- Main Story Container -->
-  <main class="story-wrapper" id="storyContent">
+  <!-- FlipHTML5-Style Interactive Book Reader Shell -->
+  <div class="reader-shell" id="storyContent">
 
-    <!-- =====================================================================
-         HERO / CAPA DA TRAJETÓRIA
-         ===================================================================== -->
-    <header class="hero-section">
-      <div class="intro-section reveal-item" style="--delay: 0.1s">
-        <span class="ornament-line" aria-hidden="true"></span>
-        <p class="eyebrow-text">NOSSA TRAJETÓRIA ❤️</p>
-        <span class="ornament-line" aria-hidden="true"></span>
+    <!-- Top Minimal Floating Header -->
+    <header class="reader-topbar">
+      <button type="button" class="topbar-brand" id="btnGoCover" title="Voltar à capa">
+        <span class="topbar-heart" aria-hidden="true">❤️</span>
+        <span class="topbar-title">Nossa Trajetória — Bianca</span>
+      </button>
+
+      <div class="topbar-meta">
+        <span class="topbar-chapter" id="chapterIndicator">Capa</span>
+        <span class="topbar-sep" aria-hidden="true">•</span>
+        <span class="topbar-hint">Arraste o canto da página ou clique para folhear</span>
       </div>
 
-      <div class="hero-photo-wrap reveal-item" style="--delay: 0.25s">
-        <div class="photo-frame photo-frame--hero" data-lightbox="nos.png" data-caption="O começo de tudo o que estamos construindo juntos ❤️">
-          <div class="photo-frame-glow" aria-hidden="true"></div>
-          <div class="photo-inner">
-            <img class="couple-photo" src="nos.png" alt="Nossa foto juntos" decoding="async" />
-          </div>
-        </div>
-      </div>
+      <div class="topbar-quick">
+        <button type="button" class="icon-pill music-pill" id="btnMusic" aria-pressed="false"
+          title="Tocar ou pausar trilha sonora: Accidentally In Love — Counting Crows">
+          <span class="music-eq" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span class="music-pill__label" id="musicLabel">Accidentally In Love</span>
+        </button>
 
-      <div class="hero-text reveal-item" style="--delay: 0.42s">
-        <h1 class="love-title">Bianca, minha história favorita.</h1>
-
-        <div class="divider-signature" aria-hidden="true">
-          <span class="divider-line"></span>
-          <span class="divider-diamond">◆</span>
-          <span class="divider-line"></span>
-        </div>
-
-        <p class="hero-lead">
-          Cada encontro, cada risada, cada perrengue e cada detalhe que transformou o nosso caminho
-          no lugar onde eu mais amo estar.
-        </p>
-
-        <a href="#capitulo-01" class="scroll-cue" aria-label="Começar a ler nossa história">
-          <span>Reviver nossos momentos</span>
-          <span class="scroll-cue__arrow" aria-hidden="true">↓</span>
-        </a>
+        <button type="button" class="icon-pill" id="btnIndexTop" title="Sumário de Capítulos" aria-haspopup="dialog"
+          aria-controls="indexDrawer">
+          <span aria-hidden="true">☰</span>
+          <span class="icon-pill__label">Sumário</span>
+        </button>
       </div>
     </header>
 
-    <!-- =====================================================================
-         LINHA DO TEMPO ROMÂNTICA (TEXTO + FOTOS LADO A LADO)
-         ===================================================================== -->
-    <section class="timeline-section" aria-label="Linha do tempo do nosso relacionamento">
-      <div class="timeline-spine" aria-hidden="true"></div>
+    <!-- Main Flipbook Stage with Side Floating Arrows (FlipHTML5 signature) -->
+    <main class="reader-stage" id="readerStage" aria-label="Livro interativo com virada de página realista">
+      <button type="button" class="side-arrow side-arrow--prev" id="sidePrev" aria-label="Página anterior"
+        title="Página anterior (←)">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
 
-      <!-- Capítulo 01: O Primeiro Date & Assuntos Sem Fim -->
-      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-01">
-        <div class="chapter-node" aria-hidden="true"><span>01</span></div>
-        <div class="chapter-card chapter-card--wide">
-          <div class="chapter-meta">
-            <span class="chapter-tag">O COMEÇO DE TUDO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Primeiro Date</span>
-          </div>
-          <h2 class="chapter-title">A melhor conversa que já tive na vida</h2>
-          <p class="chapter-body">
-            Foi ali que tudo começou. Nosso primeiro date teve a melhor conversa que já tive com alguém na vida —
-            os assuntos simplesmente não acabavam, o tempo parecia passar diferente e eu só queria que aquela noite
-            não tivesse fim. Foi também quando me apaixonei no seu beijo (ps: não tiramos foto naquele dia, mas ele
-            ficou guardado para sempre em mim).
-          </p>
-          <div class="chapter-highlight">
-            <span class="highlight-icon" aria-hidden="true">✦</span>
-            <span>Memória gravada antes mesmo da primeira foto</span>
-          </div>
-        </div>
-      </article>
+      <div class="zoom-viewport" id="zoomViewport">
+        <div class="book-zoom-layer" id="bookZoomLayer">
+          <!-- StPageFlip Container (38 pages: Hard Cover + 36 Soft Paper Pages + Hard Back Cover) -->
+          <div class="flipbook-host" id="flipbook">
 
-      <!-- Capítulo 02: Cervisa, Primeira Cerveja & Bola -->
-      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-02">
-        <div class="chapter-node" aria-hidden="true"><span>02</span></div>
-        <div class="chapter-card chapter-card--wide">
-          <div class="chapter-meta">
-            <span class="chapter-tag">PRIMEIROS PASSOS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Cervisa &amp; Bola</span>
-          </div>
-          <h2 class="chapter-title">Nosso primeiro jantar, primeira cerveja e a ida ao Bola</h2>
-          <p class="chapter-body">
-            Nosso primeiro jantar juntos no <strong>Cervisa</strong>, brindando com a nossa primeira cerveja juntos,
-            e logo depois o nosso primeiro dia indo no <strong>Bola</strong>. Bastou estar do seu lado para perceber
-            que qualquer programa simples virava um dos meus momentos favoritos da semana.
-          </p>
-        </div>
-      </article>
+            <!-- PAGE 0: HARDCOVER FRONT COVER -->
+            <div class="flip-page flip-page--cover" data-density="hard" data-thumb-label="Capa"
+              data-thumb-title="Capa — Bianca" data-thumb-img="nos.png">
+              <div class="page-surface page-surface--cover">
+                <div class="cover-spine-shadow" aria-hidden="true"></div>
+                <div class="cover-border">
+                  <div class="cover-corner cover-corner--tl" aria-hidden="true"></div>
+                  <div class="cover-corner cover-corner--tr" aria-hidden="true"></div>
+                  <div class="cover-corner cover-corner--bl" aria-hidden="true"></div>
+                  <div class="cover-corner cover-corner--br" aria-hidden="true"></div>
 
-      <!-- Capítulo 03: Date do Cinema & Plot do Final -->
-      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-03">
-        <div class="chapter-node" aria-hidden="true"><span>03</span></div>
-        <div class="chapter-card chapter-card--wide">
-          <div class="chapter-meta">
-            <span class="chapter-tag">NOITE DE FILME</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Cinema</span>
-          </div>
-          <h2 class="chapter-title">A melhor companhia e o plot acertado</h2>
-          <p class="chapter-body">
-            Nosso date no cinema foi a prova de que você é a melhor presença que eu já tive para assistir a um filme.
-            E o melhor nem foi só o filme em si, mas nós dois debatendo cada detalhe depois da sessão — com direito
-            a eu acertando o plot do final e adorando ver a sua reação.
-          </p>
-        </div>
-      </article>
+                  <p class="cover-volume">VOLUME I &nbsp;✦&nbsp; NOSSA TRAJETÓRIA</p>
 
-      <!-- Capítulo 04: Show do Hungria (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-04">
-        <div class="chapter-node" aria-hidden="true"><span>04</span></div>
+                  <div class="cover-photo-plate">
+                    <img class="couple-photo" src="nos.png" alt="Nossa foto juntos na capa" decoding="async" />
+                    <button type="button" class="photo-zoom-btn" data-lightbox="nos.png"
+                      data-caption="O começo de tudo o que estamos construindo juntos ❤️" aria-label="Ampliar foto">
+                      ⤢
+                    </button>
+                  </div>
 
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/show-hungria.jpeg"
-            data-caption="Dia do show do Hungria, em que me apaixonei de novo pelo seu beijo (ps: não tiramos fotos no primeiro dia que me apaixonei no seu beijo).">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/show-hungria.jpeg" alt="Nós dois no show do Hungria" loading="lazy" decoding="async" />
-            </div>
-            <p class="photo-caption">“Dia do Hungria que eu me apaixonei de novo pelo seu beijo”</p>
-          </div>
-        </div>
+                  <h1 class="cover-title">Bianca, minha história favorita.</h1>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">MÚSICA &amp; PAIXÃO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Show do Hungria</span>
-          </div>
-          <h2 class="chapter-title">Me apaixonei de novo pelo seu beijo</h2>
-          <p class="chapter-body">
-            Nosso encontro no <strong>show do Hungria</strong> teve uma energia única. No meio da música e da multidão,
-            parecia que só existia a gente ali — foi o dia em que eu me apaixonei de novo pelo seu beijo e tive ainda
-            mais certeza do quanto eu queria viver tudo com você.
-          </p>
-        </div>
-      </article>
+                  <div class="cover-ornament" aria-hidden="true">
+                    <span></span><em>◆</em><span></span>
+                  </div>
 
-      <!-- Capítulo 05: Barça Bar — O Sorriso & Uma das Melhores Noites (Galeria 2 fotos + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-05">
-        <div class="chapter-node" aria-hidden="true"><span>05</span></div>
+                  <p class="cover-subtitle">
+                    Cada encontro, cada risada, cada perrengue e cada detalhe que transformou o nosso caminho no lugar
+                    onde eu mais amo estar.
+                  </p>
 
-        <div class="chapter-media">
-          <div class="gallery-frame" data-gallery="barca">
-            <div class="photo-frame photo-frame--story"
-              data-lightbox="fotos/barca-bar-sorriso.jpeg"
-              data-caption="Dia que me apaixonei no seu sorriso (fomos no Barça Bar).">
-              <div class="photo-frame-glow" aria-hidden="true"></div>
-              <div class="photo-inner">
-                <img class="couple-photo gallery-img is-active"
-                  src="fotos/barca-bar-sorriso.jpeg"
-                  data-caption="Dia que me apaixonei no seu sorriso (fomos no Barça Bar)."
-                  alt="Bianca sorrindo no Barça Bar" loading="lazy" decoding="async" />
-                <img class="couple-photo gallery-img"
-                  src="fotos/barca-bar-2.jpeg"
-                  data-caption="Dia do Barça Bar também — uma das melhores noites com você."
-                  alt="Uma das melhores noites juntos no Barça Bar" loading="lazy" decoding="async" />
-              </div>
-              <div class="gallery-controls">
-                <button type="button" class="gallery-btn gallery-prev" aria-label="Foto anterior">‹</button>
-                <div class="gallery-dots" aria-label="Selecionar foto">
-                  <button type="button" class="gallery-dot is-active" data-index="0" aria-label="Foto 1"></button>
-                  <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
+                  <button type="button" class="cover-open-btn" id="btnOpenBook">
+                    <span>Abrir nosso livro</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
                 </div>
-                <button type="button" class="gallery-btn gallery-next" aria-label="Próxima foto">›</button>
+                <div class="cover-ribbon" aria-hidden="true"></div>
               </div>
-              <p class="photo-caption gallery-caption">“Dia que me apaixonei no seu sorriso (fomos no Barça Bar)”</p>
             </div>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">NOITE INESQUECÍVEL</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Barça Bar</span>
-          </div>
-          <h2 class="chapter-title">O dia em que me apaixonei pelo seu sorriso</h2>
-          <p class="chapter-body">
-            No <strong>Barça Bar</strong>, entre olhares e risadas, eu me apaixonei de vez pelo seu sorriso.
-            Foi uma das melhores noites com você — daquelas em que a gente esquece do relógio e só aproveita
-            a felicidade leve de estar junto.
-          </p>
-          <p class="chapter-hint">Use as setinhas na foto para ver os 2 registros dessa noite ✨</p>
-        </div>
-      </article>
+            <!-- PAGE 1: DEDICATÓRIA + CAPÍTULO 01 -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 01"
+              data-thumb-title="Dedicatória & Primeiro Date">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--editorial">
+                  <div class="dedication-box">
+                    <span class="dedication-label">DEDICATÓRIA</span>
+                    <p class="dedication-quote">
+                      “Para Bianca — o capítulo mais bonito da minha vida, escrito em sorrisos, abraços e certezas.”
+                    </p>
+                  </div>
 
-      <!-- Capítulo 06: Barzinho do Seu Bento -->
-      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-06">
-        <div class="chapter-node" aria-hidden="true"><span>06</span></div>
-        <div class="chapter-card chapter-card--wide">
-          <div class="chapter-meta">
-            <span class="chapter-tag">SINTONIA PERFEITA</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Barzinho do Seu Bento</span>
-          </div>
-          <h2 class="chapter-title">Pagodinho, porção e risadas soltas</h2>
-          <p class="chapter-body">
-            Nosso date no <strong>barzinho do Seu Bento</strong> foi a nossa cara: pagodinho tocando, porção na mesa
-            e nós dois curtindo sem pressa nenhuma. Cada momento simples ao seu lado tem gosto de festa.
-          </p>
-        </div>
-      </article>
+                  <div class="page-divider" aria-hidden="true"><span></span><em>✦</em><span></span></div>
 
-      <!-- Capítulo 07: O Casamento, A Chuva, A Rosa & O Vestido Azul (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-07">
-        <div class="chapter-node" aria-hidden="true"><span>07</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/casamento-azul.jpeg"
-            data-caption="Dia do casamento: nossa lembrança da chuva e o dia em que me apaixonei pelo seu azul.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/casamento-azul.jpeg" alt="Bianca com vestido azul no dia do casamento" loading="lazy" decoding="async" />
-            </div>
-            <p class="photo-caption">“Nossa lembrança da chuva e o dia que eu apaixonei pelo seu azul”</p>
-          </div>
-        </div>
-
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">PRIMEIRO PERRENGUE &amp; ROMANCE</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Casamento</span>
-          </div>
-          <h2 class="chapter-title">Chuva na volta, a primeira rosa e você de azul</h2>
-          <p class="chapter-body">
-            Nosso primeiro perrengue juntos aconteceu no dia do casamento, quando caiu aquela chuva bem na hora de
-            voltarmos. Mas nada apagou o brilho daquele dia: foi quando te dei a <strong>minha primeira rosa</strong>
-            e fiquei completamente sem palavras ao te ver tão <strong>estonteante naquele vestido azul</strong>.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 08: Primeira Viagem para São Pedro -->
-      <article class="chapter-row chapter-row--text-only scroll-reveal" id="capitulo-08">
-        <div class="chapter-node" aria-hidden="true"><span>08</span></div>
-        <div class="chapter-card chapter-card--wide">
-          <div class="chapter-meta">
-            <span class="chapter-tag">NA ESTRADA JUNTOS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">São Pedro</span>
-          </div>
-          <h2 class="chapter-title">Nossa primeira viagem juntos</h2>
-          <p class="chapter-body">
-            Pegar a estrada indo para <strong>São Pedro</strong> na nossa primeira viagem juntos foi mágico.
-            A trilha sonora, a paisagem, a sensação de descobrir novos lugares de mãos dadas — tudo com você tem
-            um sabor de aventura e paz ao mesmo tempo.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 09: O Café da Manhã Especial (Galeria 4 fotos + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-09">
-        <div class="chapter-node" aria-hidden="true"><span>09</span></div>
-
-        <div class="chapter-media">
-          <div class="gallery-frame" data-gallery="cafe">
-            <div class="photo-frame photo-frame--story"
-              data-lightbox="fotos/cafe-manha-especial.jpeg"
-              data-caption="Dia do café da manhã com a pessoa mais especial que conheço — dia que me apaixonei completo em você.">
-              <div class="photo-frame-glow" aria-hidden="true"></div>
-              <div class="photo-inner">
-                <img class="couple-photo gallery-img is-active"
-                  src="fotos/cafe-manha-especial.jpeg"
-                  data-caption="Dia do café da manhã com a pessoa mais especial que conheço — dia que me apaixonei completo em você."
-                  alt="Café da manhã especial juntos" loading="lazy" decoding="async" />
-                <img class="couple-photo gallery-img"
-                  src="fotos/cafe-manha-1.jpeg"
-                  data-caption="Dia do café da manhã — cada instante dessa manhã."
-                  alt="Café da manhã juntos - foto 2" loading="lazy" decoding="async" />
-                <img class="couple-photo gallery-img"
-                  src="fotos/cafe-manha-2.jpeg"
-                  data-caption="Dia do café da manhã — olhares e carinho."
-                  alt="Café da manhã juntos - foto 3" loading="lazy" decoding="async" />
-                <img class="couple-photo gallery-img"
-                  src="fotos/cafe-manha-3.jpeg"
-                  data-caption="Dia do café da manhã — momentos que aquecem o coração."
-                  alt="Café da manhã juntos - foto 4" loading="lazy" decoding="async" />
-              </div>
-              <div class="gallery-controls">
-                <button type="button" class="gallery-btn gallery-prev" aria-label="Foto anterior">‹</button>
-                <div class="gallery-dots" aria-label="Selecionar foto">
-                  <button type="button" class="gallery-dot is-active" data-index="0" aria-label="Foto 1"></button>
-                  <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
-                  <button type="button" class="gallery-dot" data-index="2" aria-label="Foto 3"></button>
-                  <button type="button" class="gallery-dot" data-index="3" aria-label="Foto 4"></button>
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 01</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Primeiro Date</span>
+                    </div>
+                    <h2 class="chapter-title">A melhor conversa que já tive na vida</h2>
+                    <p class="chapter-body">
+                      Foi ali que tudo começou. Nosso primeiro date teve a melhor conversa que já tive com alguém na
+                      vida — os assuntos simplesmente não acabavam, o tempo parecia passar diferente e eu só queria que
+                      aquela noite não tivesse fim. Foi também quando me apaixonei no seu beijo (ps: não tiramos foto
+                      naquele dia, mas ele ficou guardado para sempre em mim).
+                    </p>
+                    <div class="chapter-badge">
+                      <span aria-hidden="true">✦</span>
+                      <span>Memória gravada antes mesmo da primeira foto</span>
+                    </div>
+                  </div>
+                  <footer class="page-folio"><span>1</span></footer>
                 </div>
-                <button type="button" class="gallery-btn gallery-next" aria-label="Próxima foto">›</button>
               </div>
-              <p class="photo-caption gallery-caption">“Dia que me apaixonei completo em você”</p>
             </div>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">MANHÃ DE CARINHO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Café da Manhã</span>
-          </div>
-          <h2 class="chapter-title">O dia em que me apaixonei por completo em você</h2>
-          <p class="chapter-body">
-            Um café da manhã ao lado da <strong>pessoa mais especial que conheço</strong>. Entre sorrisos calmos e
-            aquele jeito único seu de fazer tudo parecer lar, foi exatamente ali que eu me apaixonei por completo
-            em você.
-          </p>
-          <p class="chapter-hint">Navegue pelas 4 fotos dessa manhã especial ✨</p>
-        </div>
-      </article>
+            <!-- PAGE 2: CAPÍTULO 02 & CAPÍTULO 03 -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 02–03"
+              data-thumb-title="Cervisa, Bola & Cinema">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--editorial">
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 02</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Cervisa &amp; Bola</span>
+                    </div>
+                    <h2 class="chapter-title">Nosso primeiro jantar, primeira cerveja e a ida ao Bola</h2>
+                    <p class="chapter-body">
+                      Nosso primeiro jantar juntos no <strong>Cervisa</strong>, brindando com a nossa primeira cerveja
+                      juntos, e logo depois o nosso primeiro dia indo no <strong>Bola</strong>. Bastou estar do seu lado
+                      para perceber que qualquer programa simples virava um dos meus momentos favoritos da semana.
+                    </p>
+                  </div>
 
-      <!-- Capítulo 10: Família, Amigos & A Careta Mais Linda (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-10">
-        <div class="chapter-node" aria-hidden="true"><span>10</span></div>
+                  <div class="page-divider" aria-hidden="true"><span></span><em>◆</em><span></span></div>
 
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/careta-wallpaper.jpeg"
-            data-caption="Melhor foto de wallpaper: a careta mais linda que já vi na vida sendo a sua.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/careta-wallpaper.jpeg" alt="A careta mais linda para wallpaper" loading="lazy" decoding="async" />
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 03</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Cinema</span>
+                    </div>
+                    <h2 class="chapter-title">A melhor companhia e o plot acertado</h2>
+                    <p class="chapter-body">
+                      Nosso date no cinema foi a prova de que você é a melhor presença que eu já tive para assistir a um
+                      filme. E o melhor nem foi só o filme em si, mas nós dois debatendo cada detalhe depois da sessão —
+                      com direito a eu acertando o plot do final e adorando ver a sua reação.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>2</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Melhor foto de wallpaper: a careta mais linda que já vi na vida”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">MUNDO COMPARTILHADO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Família &amp; Amigos</span>
-          </div>
-          <h2 class="chapter-title">Conhecendo o seu mundo — e amando cada detalhe</h2>
-          <p class="chapter-body">
-            O primeiro dia conhecendo sua família, seus amigos e te conhecendo ainda melhor foi muito especial para mim.
-            Ver você rodeada de quem ama só aumentou a minha admiração por quem você é — inclusive nos momentos mais
-            espontâneos, como essa careta que virou a minha foto de wallpaper favorita na vida.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 11: Noite das Massinhas (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-11">
-        <div class="chapter-node" aria-hidden="true"><span>11</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/Noite%20de%20massinha.jpeg"
-            data-caption="Noite das massinhas: testando nossas habilidades com referências da internet e dando ótimas risadas.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/Noite%20de%20massinha.jpeg" alt="Nossa noite das massinhas juntos" loading="lazy" decoding="async" />
+            <!-- PAGE 3: CAPÍTULO 04 FOTO — SHOW DO HUNGRIA -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 04"
+              data-thumb-title="04. Show do Hungria" data-thumb-img="fotos/show-hungria.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO I • MÚSICA &amp; PAIXÃO</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/show-hungria.jpeg" alt="Nós dois no show do Hungria"
+                        loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/show-hungria.jpeg"
+                        data-caption="Dia do show do Hungria, em que me apaixonei de novo pelo seu beijo (ps: não tiramos fotos no primeiro dia que me apaixonei no seu beijo)."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Dia do Hungria que eu me apaixonei de novo pelo seu beijo”
+                    </figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>3</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Testando nossas habilidades com massinha e colecionando boas risadas”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">CRIATIVIDADE &amp; RISADAS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Noite das Massinhas</span>
-          </div>
-          <h2 class="chapter-title">Nossas obras de arte com massinha</h2>
-          <p class="chapter-body">
-            A <strong>noite das massinhas</strong> foi o dia em que testamos nossas habilidades criando massinhas
-            juntos com referências da internet. Entre uma tentativa e outra, nos rendeu ótimas risadas e momentos
-            leves que eu guardo com muito carinho.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 12: Noite do Jantar à Luz de Velas (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-12">
-        <div class="chapter-node" aria-hidden="true"><span>12</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/Jantar%20a%20luz%20de%20velas.jpeg"
-            data-caption="Noite do jantar à luz de velas: fim de semana praticamente como casados e rondele feito com carinho.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/Jantar%20a%20luz%20de%20velas.jpeg" alt="Jantar romântico à luz de velas" loading="lazy" decoding="async" />
+            <!-- PAGE 4: CAPÍTULO 04 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 04"
+              data-thumb-title="04. Show do Hungria (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 04</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Show do Hungria</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Me apaixonei de novo pelo seu beijo</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      Nosso encontro no <strong>show do Hungria</strong> teve uma energia única. No meio da música e da
+                      multidão, parecia que só existia a gente ali — foi o dia em que eu me apaixonei de novo pelo seu
+                      beijo e tive ainda mais certeza do quanto eu queria viver tudo com você.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>4</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Fim de semana a sós, rondele caseiro e um jantar à luz de velas”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">VIDA A DOIS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Jantar à Luz de Velas</span>
-          </div>
-          <h2 class="chapter-title">Nosso fim de semana de casados e o rondele</h2>
-          <p class="chapter-body">
-            A <strong>noite do jantar à luz de velas</strong> foi naquele final de semana em que passamos
-            praticamente como casados, a sós em casa. Eu cozinhei para você e preparei um jantar romântico à luz de
-            velas — com o prato sendo <strong>rondele</strong> — curtindo cada segundo da nossa paz juntos.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 13: Dia da Adelaide (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-13">
-        <div class="chapter-node" aria-hidden="true"><span>13</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/adelaide%20.jpeg"
-            data-caption="Dia da Adelaide: barzinho entre os nossos amigos, ótima interação e boas fofocas.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/adelaide%20.jpeg" alt="Nós dois no barzinho Adelaide" loading="lazy" decoding="async" />
+            <!-- PAGE 5: CAPÍTULO 05 GALERIA — BARÇA BAR -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 05"
+              data-thumb-title="05. Barça Bar (2 fotos)" data-thumb-img="fotos/barca-bar-sorriso.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO II • NOITE INESQUECÍVEL</span>
+                  <div class="gallery-frame" data-gallery="barca">
+                    <figure class="polaroid-frame">
+                      <span class="polaroid-tape" aria-hidden="true"></span>
+                      <div class="polaroid-img-wrap">
+                        <img class="couple-photo gallery-img is-active" src="fotos/barca-bar-sorriso.jpeg"
+                          data-caption="Dia que me apaixonei no seu sorriso (fomos no Barça Bar)."
+                          alt="Bianca sorrindo no Barça Bar" loading="lazy" decoding="async" />
+                        <img class="couple-photo gallery-img" src="fotos/barca-bar-2.jpeg"
+                          data-caption="Dia do Barça Bar também — uma das melhores noites com você."
+                          alt="Uma das melhores noites juntos no Barça Bar" loading="lazy" decoding="async" />
+                        <button type="button" class="photo-zoom-btn gallery-zoom-btn"
+                          data-lightbox="fotos/barca-bar-sorriso.jpeg"
+                          data-caption="Dia que me apaixonei no seu sorriso (fomos no Barça Bar)."
+                          aria-label="Ampliar foto">⤢</button>
+                      </div>
+                      <div class="gallery-controls">
+                        <button type="button" class="gallery-btn gallery-prev" aria-label="Foto anterior">‹</button>
+                        <div class="gallery-dots" aria-label="Selecionar foto">
+                          <button type="button" class="gallery-dot is-active" data-index="0"
+                            aria-label="Foto 1"></button>
+                          <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
+                        </div>
+                        <button type="button" class="gallery-btn gallery-next" aria-label="Próxima foto">›</button>
+                      </div>
+                      <figcaption class="polaroid-caption gallery-caption">“Dia que me apaixonei no seu sorriso (fomos
+                        no Barça Bar)”</figcaption>
+                    </figure>
+                  </div>
+                  <footer class="page-folio"><span>5</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Noite no Adelaide entre amigos, risadas e boas fofocas”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">AMIGOS &amp; BOAS RISADAS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Adelaide</span>
-          </div>
-          <h2 class="chapter-title">Barzinho, amigos reunidos e boas fofocas</h2>
-          <p class="chapter-body">
-            O dia do barzinho <strong>Adelaide</strong> foi especial demais: juntamos os amigos, tanto os meus quanto
-            os seus, e rolou uma interação incrível cheia de risadas e boas fofocas. Ver nossos mundos se misturando
-            tão bem deixou a noite ainda melhor.
-          </p>
-        </div>
-      </article>
+            <!-- PAGE 6: CAPÍTULO 05 & CAPÍTULO 06 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 05–06"
+              data-thumb-title="05–06. Barça Bar & Seu Bento">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--editorial">
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 05</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Barça Bar</span>
+                    </div>
+                    <h2 class="chapter-title">O dia em que me apaixonei pelo seu sorriso</h2>
+                    <p class="chapter-body">
+                      No <strong>Barça Bar</strong>, entre olhares e risadas, eu me apaixonei de vez pelo seu sorriso.
+                      Foi uma das melhores noites com você — daquelas em que a gente esquece do relógio e só aproveita
+                      a felicidade leve de estar junto.
+                    </p>
+                  </div>
 
-      <!-- Capítulo 14: Dia da Cerveja no El Puerto (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-14">
-        <div class="chapter-node" aria-hidden="true"><span>14</span></div>
+                  <div class="page-divider" aria-hidden="true"><span></span><em>✦</em><span></span></div>
 
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/tomando%20cerveja%20.jpeg"
-            data-caption="Dia da cerveja no El Puerto: só nós dois em mais um date incrível em que fiquei te admirando o tempo todo.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/tomando%20cerveja%20.jpeg" alt="Tomando cerveja juntos no El Puerto" loading="lazy" decoding="async" />
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 06</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Barzinho do Seu Bento</span>
+                    </div>
+                    <h2 class="chapter-title">Pagodinho, porção e risadas soltas</h2>
+                    <p class="chapter-body">
+                      Nosso date no <strong>barzinho do Seu Bento</strong> foi a nossa cara: pagodinho tocando, porção
+                      na mesa e nós dois curtindo sem pressa nenhuma. Cada momento simples ao seu lado tem gosto de
+                      festa.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>6</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Só nós dois no El Puerto — eu te admirando e agradecendo por te ter”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">SÓ NÓS DOIS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">El Puerto</span>
-          </div>
-          <h2 class="chapter-title">Mais um date incrível no El Puerto</h2>
-          <p class="chapter-body">
-            O dia da cerveja em que fomos ao <strong>El Puerto</strong> beber só nós dois, em mais um date incrível.
-            Eu fiquei te admirando a todo momento, pensando no quanto tenho sorte em te ter ao meu lado.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 15: Dia da Foto Icônica (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-15">
-        <div class="chapter-node" aria-hidden="true"><span>15</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/foto%20iconica%20com%20o%20intruso%20do%20meu%20sogro%20atras.jpeg"
-            data-caption="Dia da foto icônica na casa do seu tio — com participação especial do meu sogro lá atrás, muito calor e cochilo no sofá depois.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/foto%20iconica%20com%20o%20intruso%20do%20meu%20sogro%20atras.jpeg" alt="Foto icônica juntos com o sogro ao fundo" loading="lazy" decoding="async" />
+            <!-- PAGE 7: CAPÍTULO 07 FOTO — CASAMENTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 07"
+              data-thumb-title="07. Casamento de Azul" data-thumb-img="fotos/casamento-azul.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO III • PRIMEIRO PERRENGUE &amp; ROMANCE</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/casamento-azul.jpeg"
+                        alt="Bianca com vestido azul no dia do casamento" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/casamento-azul.jpeg"
+                        data-caption="Dia do casamento: nossa lembrança da chuva e o dia em que me apaixonei pelo seu azul."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Nossa lembrança da chuva e o dia que eu apaixonei pelo seu
+                      azul”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>7</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Nossa foto icônica — com direito a muito calor e cochilo no sofá depois”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">REGISTRO ICÔNICO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Casa do seu Tio</span>
-          </div>
-          <h2 class="chapter-title">A foto icônica, o calor e o cochilo no sofá</h2>
-          <p class="chapter-body">
-            O dia da <strong>foto icônica</strong> — não só essa (com o intruso do meu sogro lá atrás!), mas tantas
-            outras que temos juntos. Nesse dia fomos na casa do seu tio e passamos muito calor kkkkk, tanto que
-            depois eu até dormi no sofá babando em você.
-          </p>
-        </div>
-      </article>
+            <!-- PAGE 8: CAPÍTULO 07 & CAPÍTULO 08 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 07–08"
+              data-thumb-title="07–08. Casamento & São Pedro">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--editorial">
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 07</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Casamento</span>
+                    </div>
+                    <h2 class="chapter-title">Chuva na volta, a primeira rosa e você de azul</h2>
+                    <p class="chapter-body">
+                      Nosso primeiro perrengue juntos aconteceu no dia do casamento, quando caiu aquela chuva bem na hora
+                      de voltarmos. Mas nada apagou o brilho daquele dia: foi quando te dei a <strong>minha primeira
+                        rosa</strong> e fiquei completamente sem palavras ao te ver tão <strong>estonteante naquele
+                        vestido azul</strong>.
+                    </p>
+                  </div>
 
-      <!-- Capítulo 16: Andando de Carro (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-16">
-        <div class="chapter-node" aria-hidden="true"><span>16</span></div>
+                  <div class="page-divider" aria-hidden="true"><span></span><em>✦</em><span></span></div>
 
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/andando%20de%20carro%20.jpeg"
-            data-caption="Andando de carro voltando do almoço do Primo Rico — você simplesmente radiante.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/andando%20de%20carro%20.jpeg" alt="Nós dois andando de carro voltando do almoço" loading="lazy" decoding="async" />
+                  <div class="story-entry">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 08</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">São Pedro</span>
+                    </div>
+                    <h2 class="chapter-title">Nossa primeira viagem juntos</h2>
+                    <p class="chapter-body">
+                      Pegar a estrada indo para <strong>São Pedro</strong> na nossa primeira viagem juntos foi mágico.
+                      A trilha sonora, a paisagem, a sensação de descobrir novos lugares de mãos dadas — tudo com você
+                      tem um sabor de aventura e paz ao mesmo tempo.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>8</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Voltando do almoço do Primo Rico — e você simplesmente radiante”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">LEVEZA NO CAMINHO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Voltando do Almoço</span>
-          </div>
-          <h2 class="chapter-title">Você radiante depois do Primo Rico</h2>
-          <p class="chapter-body">
-            Essa foto andando de carro é mais um registro para mostrar o quanto o nosso relacionamento é leve.
-            Estávamos voltando de um almoço incrível, depois de comer o prato chamado <strong>Primo Rico</strong>,
-            e você estava simplesmente radiante.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 17: Confraternização de Fim de Ano (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-17">
-        <div class="chapter-node" aria-hidden="true"><span>17</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/confra%20do%20fim%20de%20ano%20.jpeg"
-            data-caption="Dia da confraternização da empresa do meu pai — mas quem aproveitou comendo e bebendo de graça fomos nós.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/confra%20do%20fim%20de%20ano%20.jpeg" alt="Nós dois na confraternização de fim de ano" loading="lazy" decoding="async" />
+            <!-- PAGE 9: CAPÍTULO 09 GALERIA — CAFÉ DA MANHÃ -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 09"
+              data-thumb-title="09. Café da Manhã (4 fotos)" data-thumb-img="fotos/cafe-manha-especial.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO IV • MANHÃ DE CARINHO</span>
+                  <div class="gallery-frame" data-gallery="cafe">
+                    <figure class="polaroid-frame">
+                      <span class="polaroid-tape" aria-hidden="true"></span>
+                      <div class="polaroid-img-wrap">
+                        <img class="couple-photo gallery-img is-active" src="fotos/cafe-manha-especial.jpeg"
+                          data-caption="Dia do café da manhã com a pessoa mais especial que conheço — dia que me apaixonei completo em você."
+                          alt="Café da manhã especial juntos" loading="lazy" decoding="async" />
+                        <img class="couple-photo gallery-img" src="fotos/cafe-manha-1.jpeg"
+                          data-caption="Dia do café da manhã — cada instante dessa manhã."
+                          alt="Café da manhã juntos - foto 2" loading="lazy" decoding="async" />
+                        <img class="couple-photo gallery-img" src="fotos/cafe-manha-2.jpeg"
+                          data-caption="Dia do café da manhã — olhares e carinho."
+                          alt="Café da manhã juntos - foto 3" loading="lazy" decoding="async" />
+                        <img class="couple-photo gallery-img" src="fotos/cafe-manha-3.jpeg"
+                          data-caption="Dia do café da manhã — momentos que aquecem o coração."
+                          alt="Café da manhã juntos - foto 4" loading="lazy" decoding="async" />
+                        <button type="button" class="photo-zoom-btn gallery-zoom-btn"
+                          data-lightbox="fotos/cafe-manha-especial.jpeg"
+                          data-caption="Dia do café da manhã com a pessoa mais especial que conheço — dia que me apaixonei completo em você."
+                          aria-label="Ampliar foto">⤢</button>
+                      </div>
+                      <div class="gallery-controls">
+                        <button type="button" class="gallery-btn gallery-prev" aria-label="Foto anterior">‹</button>
+                        <div class="gallery-dots" aria-label="Selecionar foto">
+                          <button type="button" class="gallery-dot is-active" data-index="0"
+                            aria-label="Foto 1"></button>
+                          <button type="button" class="gallery-dot" data-index="1" aria-label="Foto 2"></button>
+                          <button type="button" class="gallery-dot" data-index="2" aria-label="Foto 3"></button>
+                          <button type="button" class="gallery-dot" data-index="3" aria-label="Foto 4"></button>
+                        </div>
+                        <button type="button" class="gallery-btn gallery-next" aria-label="Próxima foto">›</button>
+                      </div>
+                      <figcaption class="polaroid-caption gallery-caption">“Dia que me apaixonei completo em você”
+                      </figcaption>
+                    </figure>
+                  </div>
+                  <footer class="page-folio"><span>9</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Festa da empresa do meu pai — mas quem aproveitou de verdade fomos nós”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">FESTA &amp; PARCERIA</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Confraternização</span>
-          </div>
-          <h2 class="chapter-title">A festa era da empresa, mas quem aproveitou fomos nós</h2>
-          <p class="chapter-body">
-            O dia da <strong>confraternização de fim de ano</strong> da empresa do meu pai — porém, quem aproveitou
-            de verdade fomos nós dois, comendo e bebendo de graça e transformando mais uma tarde juntos em pura
-            diversão.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 18: Aniversário da Amanda (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-18">
-        <div class="chapter-node" aria-hidden="true"><span>18</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/aniversario%20da%20amanda.jpeg"
-            data-caption="Aniversário da Amanda: me sentindo em casa com sua família e depois no rolê escutando randam dammm ao seu lado.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/aniversario%20da%20amanda.jpeg" alt="Nós dois no aniversário da Amanda" loading="lazy" decoding="async" />
+            <!-- PAGE 10: CAPÍTULO 09 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 09"
+              data-thumb-title="09. Café da Manhã (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 09</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Café da Manhã</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">O dia em que me apaixonei por completo em você</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      Um café da manhã ao lado da <strong>pessoa mais especial que conheço</strong>. Entre sorrisos
+                      calmos e aquele jeito único seu de fazer tudo parecer lar, foi exatamente ali que eu me apaixonei
+                      por completo em você.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>10</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Aniversário da Amanda, família acolhedora e rolê de randam dammm ao seu lado”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">EM CASA COM VOCÊ</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Aniversário da Amanda</span>
-          </div>
-          <h2 class="chapter-title">Me sentindo em casa — até no meio do randam dammm</h2>
-          <p class="chapter-body">
-            O dia do <strong>aniversário da Amanda</strong> foi mais uma interação incrível com a sua família, com
-            todos me recebendo tão bem que eu me senti realmente em casa. E depois disso ainda fomos no rolê escutar
-            um <strong>randam dammm</strong> no ouvido com as motos fazendo barulho — até nisso foi bom demais estar
-            a todo momento ao seu lado.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 19: Dormindo Juntos (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-19">
-        <div class="chapter-node" aria-hidden="true"><span>19</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/dormindo%20juntos.jpeg"
-            data-caption="Você toda vulnerável, porém se sentindo segura nos meus braços tirando uma soneca e roncando no meu ouvido.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/dormindo%20juntos.jpeg" alt="Bianca dormindo segura nos meus braços" loading="lazy" decoding="async" />
+            <!-- PAGE 11: CAPÍTULO 10 FOTO — CARETA WALLPAPER -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 10"
+              data-thumb-title="10. Família & Careta" data-thumb-img="fotos/careta-wallpaper.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO V • MUNDO COMPARTILHADO</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/careta-wallpaper.jpeg"
+                        alt="A careta mais linda para wallpaper" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/careta-wallpaper.jpeg"
+                        data-caption="Melhor foto de wallpaper: a careta mais linda que já vi na vida sendo a sua."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Melhor foto de wallpaper: a careta mais linda que já vi na
+                      vida”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>11</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Vulnerável, segura nos meus braços e tirando uma soneca roncando no meu ouvido”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">PORTO SEGURO</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Nos Meus Braços</span>
-          </div>
-          <h2 class="chapter-title">Segura nos meus braços (e roncando no meu ouvido)</h2>
-          <p class="chapter-body">
-            Essa foto dormindo guarda um dos momentos mais especiais para mim: registrei você toda vulnerável, porém
-            se sentindo completamente segura nos meus braços, tirando uma soneca tranquila e <strong>roncando no meu
-            ouvido</strong>.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 20: Pré-Natal na Praça Decorada (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split scroll-reveal" id="capitulo-20">
-        <div class="chapter-node" aria-hidden="true"><span>20</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/pre%20natal.jpeg"
-            data-caption="Pré-Natal passeando pela praça decorada — mais uma noite certo da escolha que fiz de você ser minha mulher.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/pre%20natal.jpeg" alt="Nós dois na praça decorada no pré-Natal" loading="lazy" decoding="async" />
+            <!-- PAGE 12: CAPÍTULO 10 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 10"
+              data-thumb-title="10. Família & Amigos (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 10</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Família &amp; Amigos</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Conhecendo o seu mundo — e amando cada detalhe</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      O primeiro dia conhecendo sua família, seus amigos e te conhecendo ainda melhor foi muito especial
+                      para mim. Ver você rodeada de quem ama só aumentou a minha admiração por quem você é — inclusive
+                      nos momentos mais espontâneos, como essa careta que virou a minha foto de wallpaper favorita na
+                      vida.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>12</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Passeio na praça decorada e a certeza de ter escolhido você como minha mulher”</p>
-          </div>
-        </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">CLIMA DE NATAL</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Praça Decorada</span>
-          </div>
-          <h2 class="chapter-title">Luzes de Natal e a certeza da minha escolha</h2>
-          <p class="chapter-body">
-            Na nossa noite de <strong>pré-Natal</strong>, passeamos pela praça decorada passando por várias
-            decorações lindas. No meio de tantas luzes, foi mais uma noite em que eu tive a certeza absoluta da
-            escolha que fiz de você ser a <strong>minha mulher</strong>.
-          </p>
-        </div>
-      </article>
-
-      <!-- Capítulo 21: Enfim Namorados — Foto das Alianças (Foto + Texto) -->
-      <article class="chapter-row chapter-row--split chapter-row--reverse scroll-reveal" id="capitulo-21">
-        <div class="chapter-node" aria-hidden="true"><span>21</span></div>
-
-        <div class="chapter-media">
-          <div class="photo-frame photo-frame--story"
-            data-lightbox="fotos/enfim%20namorados%20foto%20com%20as%20aliancas.jpeg"
-            data-caption="Enfim namorados: a foto das nossas alianças juntas, o dia em que finalmente oficializamos o nosso amor.">
-            <div class="photo-frame-glow" aria-hidden="true"></div>
-            <div class="photo-inner">
-              <img class="couple-photo" src="fotos/enfim%20namorados%20foto%20com%20as%20aliancas.jpeg" alt="Nossas alianças juntas — enfim namorados" loading="lazy" decoding="async" />
+            <!-- PAGE 13: CAPÍTULO 11 FOTO — NOITE DAS MASSINHAS -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 11"
+              data-thumb-title="11. Noite das Massinhas" data-thumb-img="fotos/Noite%20de%20massinha.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO VI • CRIATIVIDADE &amp; RISADAS</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/Noite%20de%20massinha.jpeg"
+                        alt="Nossa noite das massinhas juntos" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/Noite%20de%20massinha.jpeg"
+                        data-caption="Noite das massinhas: testando nossas habilidades com referências da internet e dando ótimas risadas."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Testando nossas habilidades com massinha e colecionando boas
+                      risadas”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>13</span></footer>
+                </div>
+              </div>
             </div>
-            <p class="photo-caption">“Enfim namorados: o dia em que oficializamos o nosso amor”</p>
+
+            <!-- PAGE 14: CAPÍTULO 11 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 11"
+              data-thumb-title="11. Noite das Massinhas (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 11</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Noite das Massinhas</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Nossas obras de arte com massinha</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      A <strong>noite das massinhas</strong> foi o dia em que testamos nossas habilidades criando
+                      massinhas juntos com referências da internet. Entre uma tentativa e outra, nos rendeu ótimas
+                      risadas e momentos leves que eu guardo com muito carinho.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>14</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 15: CAPÍTULO 12 FOTO — JANTAR À LUZ DE VELAS -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 12"
+              data-thumb-title="12. Jantar à Luz de Velas" data-thumb-img="fotos/Jantar%20a%20luz%20de%20velas.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO VII • VIDA A DOIS</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/Jantar%20a%20luz%20de%20velas.jpeg"
+                        alt="Jantar romântico à luz de velas" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn"
+                        data-lightbox="fotos/Jantar%20a%20luz%20de%20velas.jpeg"
+                        data-caption="Noite do jantar à luz de velas: fim de semana praticamente como casados e rondele feito com carinho."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Fim de semana a sós, rondele caseiro e um jantar à luz de
+                      velas”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>15</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 16: CAPÍTULO 12 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 12"
+              data-thumb-title="12. Jantar à Luz de Velas (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 12</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Jantar à Luz de Velas</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Nosso fim de semana de casados e o rondele</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      A <strong>noite do jantar à luz de velas</strong> foi naquele final de semana em que passamos
+                      praticamente como casados, a sós em casa. Eu cozinhei para você e preparei um jantar romântico à
+                      luz de velas — com o prato sendo <strong>rondele</strong> — curtindo cada segundo da nossa paz
+                      juntos.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>16</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 17: CAPÍTULO 13 FOTO — ADELAIDE -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 13"
+              data-thumb-title="13. Dia da Adelaide" data-thumb-img="fotos/adelaide%20.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO VIII • AMIGOS &amp; BOAS RISADAS</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/adelaide%20.jpeg" alt="Nós dois no barzinho Adelaide"
+                        loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/adelaide%20.jpeg"
+                        data-caption="Dia da Adelaide: barzinho entre os nossos amigos, ótima interação e boas fofocas."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Noite no Adelaide entre amigos, risadas e boas fofocas”
+                    </figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>17</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 18: CAPÍTULO 13 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 13"
+              data-thumb-title="13. Dia da Adelaide (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 13</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Adelaide</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Barzinho, amigos reunidos e boas fofocas</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      O dia do barzinho <strong>Adelaide</strong> foi especial demais: juntamos os amigos, tanto os meus
+                      quanto os seus, e rolou uma interação incrível cheia de risadas e boas fofocas. Ver nossos mundos
+                      se misturando tão bem deixou a noite ainda melhor.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>18</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 19: CAPÍTULO 14 FOTO — EL PUERTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 14"
+              data-thumb-title="14. Cerveja no El Puerto" data-thumb-img="fotos/tomando%20cerveja%20.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO IX • SÓ NÓS DOIS</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/tomando%20cerveja%20.jpeg"
+                        alt="Tomando cerveja juntos no El Puerto" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/tomando%20cerveja%20.jpeg"
+                        data-caption="Dia da cerveja no El Puerto: só nós dois em mais um date incrível em que fiquei te admirando o tempo todo."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Só nós dois no El Puerto — eu te admirando e agradecendo por
+                      te ter”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>19</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 20: CAPÍTULO 14 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 14"
+              data-thumb-title="14. El Puerto (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 14</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">El Puerto</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Mais um date incrível no El Puerto</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      O dia da cerveja em que fomos ao <strong>El Puerto</strong> beber só nós dois, em mais um date
+                      incrível. Eu fiquei te admirando a todo momento, pensando no quanto tenho sorte em te ter ao meu
+                      lado.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>20</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 21: CAPÍTULO 15 FOTO — FOTO ICÔNICA -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 15"
+              data-thumb-title="15. A Foto Icônica"
+              data-thumb-img="fotos/foto%20iconica%20com%20o%20intruso%20do%20meu%20sogro%20atras.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO X • REGISTRO ICÔNICO</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo"
+                        src="fotos/foto%20iconica%20com%20o%20intruso%20do%20meu%20sogro%20atras.jpeg"
+                        alt="Foto icônica juntos com o sogro ao fundo" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn"
+                        data-lightbox="fotos/foto%20iconica%20com%20o%20intruso%20do%20meu%20sogro%20atras.jpeg"
+                        data-caption="Dia da foto icônica na casa do seu tio — com participação especial do meu sogro lá atrás, muito calor e cochilo no sofá depois."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Nossa foto icônica — muito calor e cochilo no sofá depois”
+                    </figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>21</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 22: CAPÍTULO 15 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 15"
+              data-thumb-title="15. A Foto Icônica (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 15</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Casa do seu Tio</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">A foto icônica, o calor e o cochilo no sofá</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      O dia da <strong>foto icônica</strong> — não só essa (com o intruso do meu sogro lá atrás!), mas
+                      tantas outras que temos juntos. Nesse dia fomos na casa do seu tio e passamos muito calor kkkkk,
+                      tanto que depois eu até dormi no sofá babando em você.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>22</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 23: CAPÍTULO 16 FOTO — ANDANDO DE CARRO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 16"
+              data-thumb-title="16. Andando de Carro" data-thumb-img="fotos/andando%20de%20carro%20.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO XI • LEVEZA NO CAMINHO</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/andando%20de%20carro%20.jpeg"
+                        alt="Nós dois andando de carro voltando do almoço" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/andando%20de%20carro%20.jpeg"
+                        data-caption="Andando de carro voltando do almoço do Primo Rico — você simplesmente radiante."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Voltando do almoço do Primo Rico — e você simplesmente
+                      radiante”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>23</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 24: CAPÍTULO 16 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 16"
+              data-thumb-title="16. Primo Rico (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 16</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Voltando do Almoço</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Você radiante depois do Primo Rico</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      Essa foto andando de carro é mais um registro para mostrar o quanto o nosso relacionamento é leve.
+                      Estávamos voltando de um almoço incrível, depois de comer o prato chamado <strong>Primo
+                        Rico</strong>, e você estava simplesmente radiante.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>24</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 25: CAPÍTULO 17 FOTO — CONFRATERNIZAÇÃO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 17"
+              data-thumb-title="17. Confraternização" data-thumb-img="fotos/confra%20do%20fim%20de%20ano%20.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO XII • FESTA &amp; PARCERIA</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/confra%20do%20fim%20de%20ano%20.jpeg"
+                        alt="Nós dois na confraternização de fim de ano" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn"
+                        data-lightbox="fotos/confra%20do%20fim%20de%20ano%20.jpeg"
+                        data-caption="Dia da confraternização da empresa do meu pai — mas quem aproveitou comendo e bebendo de graça fomos nós."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Festa da empresa do meu pai — mas quem aproveitou de verdade
+                      fomos nós”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>25</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 26: CAPÍTULO 17 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 17"
+              data-thumb-title="17. Confraternização (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 17</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Confraternização</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">A festa era da empresa, mas quem aproveitou fomos nós
+                    </h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      O dia da <strong>confraternização de fim de ano</strong> da empresa do meu pai — porém, quem
+                      aproveitou de verdade fomos nós dois, comendo e bebendo de graça e transformando mais uma noite
+                      juntos em pura diversão.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>26</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 27: CAPÍTULO 18 FOTO — ANIVERSÁRIO DA AMANDA -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 18"
+              data-thumb-title="18. Aniversário da Amanda" data-thumb-img="fotos/aniversario%20da%20amanda.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO XIII • EM CASA COM VOCÊ</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/aniversario%20da%20amanda.jpeg"
+                        alt="Nós dois no aniversário da Amanda" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/aniversario%20da%20amanda.jpeg"
+                        data-caption="Aniversário da Amanda: me sentindo em casa com sua família e depois no rolê escutando randam dammm ao seu lado."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Aniversário da Amanda, família acolhedora e rolê de randam
+                      dammm”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>27</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 28: CAPÍTULO 18 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 18"
+              data-thumb-title="18. Aniversário da Amanda (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 18</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Aniversário da Amanda</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Me sentindo em casa — até no meio do randam dammm</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      O dia do <strong>aniversário da Amanda</strong> foi mais uma interação incrível com a sua família,
+                      com todos me recebendo tão bem que eu me senti realmente em casa. E depois disso ainda fomos no
+                      rolê escutar um <strong>randam dammm</strong> no ouvido com as motos fazendo barulho — até nisso
+                      foi bom demais estar a todo momento ao seu lado.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>28</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 29: CAPÍTULO 19 FOTO — DORMINDO JUNTOS -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 19"
+              data-thumb-title="19. Dormindo nos Meus Braços" data-thumb-img="fotos/dormindo%20juntos.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO XIV • PORTO SEGURO</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/dormindo%20juntos.jpeg"
+                        alt="Bianca dormindo segura nos meus braços" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/dormindo%20juntos.jpeg"
+                        data-caption="Você toda vulnerável, porém se sentindo segura nos meus braços tirando uma soneca e roncando no meu ouvido."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Segura nos meus braços tirando uma soneca e roncando no meu
+                      ouvido”</figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>29</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 30: CAPÍTULO 19 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 19"
+              data-thumb-title="19. Porto Seguro (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 19</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Nos Meus Braços</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Segura nos meus braços (e roncando no meu ouvido)</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      Essa foto dormindo guarda um dos momentos mais especiais para mim: registrei você toda vulnerável,
+                      porém se sentindo completamente segura nos meus braços, tirando uma soneca tranquila e
+                      <strong>roncando no meu ouvido</strong>.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>30</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 31: CAPÍTULO 20 FOTO — PRÉ-NATAL -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 20"
+              data-thumb-title="20. Pré-Natal na Praça" data-thumb-img="fotos/pre%20natal.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO XV • CLIMA DE NATAL</span>
+                  <figure class="polaroid-frame">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/pre%20natal.jpeg"
+                        alt="Nós dois na praça decorada no pré-Natal" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn" data-lightbox="fotos/pre%20natal.jpeg"
+                        data-caption="Pré-Natal passeando pela praça decorada — mais uma noite certo da escolha que fiz de você ser minha mulher."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Passeio na praça decorada e a certeza de ter escolhido você”
+                    </figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>31</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 32: CAPÍTULO 20 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 20"
+              data-thumb-title="20. Pré-Natal (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 20</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Praça Decorada</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">Luzes de Natal e a certeza da minha escolha</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>◆</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      Na nossa noite de <strong>pré-Natal</strong>, passeamos pela praça decorada passando por várias
+                      decorações lindas. No meio de tantas luzes, foi mais uma noite em que eu tive a certeza absoluta
+                      da escolha que fiz de você ser a <strong>minha mulher</strong>.
+                    </p>
+                  </div>
+                  <footer class="page-folio"><span>32</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 33: CAPÍTULO 21 FOTO — ALIANÇAS -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 21"
+              data-thumb-title="21. Enfim Namorados"
+              data-thumb-img="fotos/enfim%20namorados%20foto%20com%20as%20aliancas.jpeg">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--photo">
+                  <span class="photo-plate-tag">REGISTRO XVI • ENFIM NAMORADOS</span>
+                  <figure class="polaroid-frame polaroid-frame--gold">
+                    <span class="polaroid-tape" aria-hidden="true"></span>
+                    <div class="polaroid-img-wrap">
+                      <img class="couple-photo" src="fotos/enfim%20namorados%20foto%20com%20as%20aliancas.jpeg"
+                        alt="Nossas alianças juntas — enfim namorados" loading="lazy" decoding="async" />
+                      <button type="button" class="photo-zoom-btn"
+                        data-lightbox="fotos/enfim%20namorados%20foto%20com%20as%20aliancas.jpeg"
+                        data-caption="Enfim namorados: a foto das nossas alianças juntas, o dia em que finalmente oficializamos o nosso amor."
+                        aria-label="Ampliar foto">⤢</button>
+                    </div>
+                    <figcaption class="polaroid-caption">“Enfim namorados: o dia em que oficializamos o nosso amor”
+                    </figcaption>
+                  </figure>
+                  <footer class="page-folio"><span>33</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 34: CAPÍTULO 21 TEXTO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Cap. 21"
+              data-thumb-title="21. Nossas Alianças (História)">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="story-entry story-entry--centered">
+                    <div class="chapter-meta">
+                      <span class="chapter-num">CAPÍTULO 21</span>
+                      <span class="chapter-dot">•</span>
+                      <span class="chapter-place">Nossas Alianças</span>
+                    </div>
+                    <h2 class="chapter-title chapter-title--lg">O dia em que o nosso amor foi oficializado</h2>
+                    <div class="page-divider page-divider--sm" aria-hidden="true"><span></span><em>✦</em><span></span>
+                    </div>
+                    <p class="chapter-body">
+                      A foto das nossas <strong>alianças juntas</strong> marca o dia em que finalmente oficializamos o
+                      nosso amor. Tudo o que eu quero é que a nossa história somente continue a crescer — sempre com
+                      <strong>cuidado, amor, carinho, dedicação e paixão</strong>.
+                    </p>
+                    <div class="chapter-badge">
+                      <span aria-hidden="true">✦</span>
+                      <span>Oficialmente nós dois — para crescer juntos todos os dias</span>
+                    </div>
+                  </div>
+                  <footer class="page-folio"><span>34</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 35: EPÍLOGO — DECLARAÇÃO -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Epílogo"
+              data-thumb-title="Declaração para Bianca">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--story">
+                  <div class="finale-block">
+                    <span class="chapter-num">EPÍLOGO • ATÉ AQUI E PARA SEMPRE</span>
+                    <h2 class="chapter-title chapter-title--lg">Esse é só um pouco da nossa história até agora...</h2>
+                    <p class="chapter-body">
+                      Obrigado por cada conversa sem fim, por cada risada, por cada abraço na chuva e por ser exatamente
+                      quem você é comigo. Ainda temos um livro inteiro pela frente para escrever juntos.
+                    </p>
+
+                    <div class="declaration-box">
+                      <p class="declaration-box__badge">COM AMOR E RESPONSABILIDADE AFETIVA</p>
+                      <p class="declaration-box__body">
+                        Bianca, <strong>você é realmente única para mim</strong>. O meu coração — ele é inteiro seu.
+                        Tenho plena consciência, verdade e responsabilidade afetiva pelo que sinto por você. Eu escolho
+                        você todos os dias, para cuidar do nosso amor e fazer você se sentir segura, amada e
+                        insubstituível.
+                      </p>
+                    </div>
+                  </div>
+                  <footer class="page-folio"><span>35</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 36: CARTA ROMÂNTICA FINAL -->
+            <div class="flip-page" data-density="soft" data-thumb-label="Carta"
+              data-thumb-title="Carta de Amor, Cuidado e Carinho">
+              <div class="page-surface page-surface--paper">
+                <div class="page-inner page-inner--letter">
+                  <div class="letter-block">
+                    <span class="chapter-num">MEU AMOR, MEU CUIDADO E MEU CARINHO</span>
+                    <p class="letter-salutation">Meu amor,</p>
+                    <p class="letter-body">
+                      Olhar para cada foto dessa nossa caminhada só me faz ter ainda mais certeza do quanto
+                      <strong>te amar é a melhor parte dos meus dias</strong>. Você me trouxe leveza, paz e um jeito de
+                      sorrir que só existe quando estou do seu lado.
+                    </p>
+                    <p class="letter-body">
+                      Quero que você saiba que o meu cuidado por você mora em cada detalhe: em querer te ver bem, em ser
+                      o seu abraço seguro nos dias cansados, em te ouvir com atenção, em cozinhar pra você, em rir das
+                      nossas bobeiras e em proteger o que estamos construindo com todo o meu carinho.
+                    </p>
+                    <p class="letter-body">
+                      Eu prometo continuar te admirando como se fosse a primeira vez, cuidando do seu coração com
+                      delicadeza e verdade, e caminhando de mãos dadas com você em cada novo capítulo que ainda vamos
+                      viver. <strong>Obrigado por ser a minha mulher, o meu lar e o meu amor.</strong>
+                    </p>
+
+                    <div class="letter-cta-wrap">
+                      <button type="button" class="btn btn-yes" id="btnCelebrate">
+                        <span class="btn-yes-shimmer" aria-hidden="true"></span>
+                        <span class="btn-yes-label">❤️ EU TE AMO, BIANCA!</span>
+                      </button>
+                    </div>
+                  </div>
+                  <footer class="page-folio"><span>36</span></footer>
+                </div>
+              </div>
+            </div>
+
+            <!-- PAGE 37: HARDCOVER BACK COVER -->
+            <div class="flip-page flip-page--cover" data-density="hard" data-thumb-label="Contracapa"
+              data-thumb-title="Contracapa — Sempre Nós Dois">
+              <div class="page-surface page-surface--cover page-surface--backcover">
+                <div class="cover-spine-shadow cover-spine-shadow--right" aria-hidden="true"></div>
+                <div class="cover-border">
+                  <div class="cover-corner cover-corner--tl" aria-hidden="true"></div>
+                  <div class="cover-corner cover-corner--tr" aria-hidden="true"></div>
+                  <div class="cover-corner cover-corner--bl" aria-hidden="true"></div>
+                  <div class="cover-corner cover-corner--br" aria-hidden="true"></div>
+
+                  <p class="cover-volume">FIM DO VOLUME I</p>
+
+                  <div class="backcover-emblem" aria-hidden="true">❤️</div>
+
+                  <h2 class="cover-title cover-title--back">Nossa história continua...</h2>
+
+                  <div class="cover-ornament" aria-hidden="true">
+                    <span></span><em>◆</em><span></span>
+                  </div>
+
+                  <p class="cover-subtitle">
+                    Que cada página em branco do nosso futuro seja preenchida com ainda mais amor, cuidado, carinho,
+                    cumplicidade e paixão.
+                  </p>
+
+                  <p class="backcover-signature">Sempre nós dois.</p>
+
+                  <button type="button" class="cover-open-btn" id="btnRestartBook">
+                    <span aria-hidden="true">↺</span>
+                    <span>Voltar para a capa</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
+      </div>
 
-        <div class="chapter-card">
-          <div class="chapter-meta">
-            <span class="chapter-tag">ENFIM NAMORADOS</span>
-            <span class="chapter-dot" aria-hidden="true">•</span>
-            <span class="chapter-place">Nossas Alianças</span>
-          </div>
-          <h2 class="chapter-title">O dia em que o nosso amor foi oficializado</h2>
-          <p class="chapter-body">
-            A foto das nossas <strong>alianças juntas</strong> marca o dia em que finalmente oficializamos o nosso
-            amor. Tudo o que eu quero é que a nossa história somente continue a crescer — sempre com
-            <strong>cuidado, amor, carinho, dedicação e paixão</strong>.
-          </p>
-          <div class="chapter-highlight">
-            <span class="highlight-icon" aria-hidden="true">✦</span>
-            <span>Oficialmente nós dois — para crescer juntos todos os dias</span>
-          </div>
-        </div>
-      </article>
-    </section>
+      <button type="button" class="side-arrow side-arrow--next" id="sideNext" aria-label="Próxima página"
+        title="Próxima página (→)">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </main>
 
-    <!-- =====================================================================
-         ENCERRAMENTO ROMÂNTICO & INTERAÇÃO FINAL
-         ===================================================================== -->
-    <footer class="finale-section scroll-reveal" id="finaleSection">
-      <div class="finale-card">
-        <div class="divider-signature" aria-hidden="true">
-          <span class="divider-line"></span>
-          <span class="divider-diamond">◆</span>
-          <span class="divider-line"></span>
-        </div>
+    <!-- FlipHTML5-Style Floating Control Toolbar -->
+    <nav class="flip-toolbar" aria-label="Barra de ferramentas do livro">
+      <!-- Left Group: Thumbnails & Table of Contents -->
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn" id="btnThumbs" title="Miniaturas das páginas" aria-haspopup="dialog"
+          aria-controls="thumbsPanel">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.2"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.2"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.2"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.2"></rect>
+          </svg>
+          <span class="tb-btn__label">Miniaturas</span>
+        </button>
 
-        <p class="finale-eyebrow">ATÉ AQUI — E PARA TODO O SEMPRE</p>
-        <h2 class="finale-title">Esse é só um pouco da nossa história até agora...</h2>
-        <p class="finale-text">
-          Obrigado por cada conversa sem fim, por cada risada, por cada abraço na chuva e por ser exatamente
-          quem você é comigo. Ainda temos um livro inteiro pela frente para escrever juntos.
-        </p>
-
-        <div class="finale-declaration" aria-label="Declaração para Bianca">
-          <p class="finale-declaration__badge">COM AMOR E RESPONSABILIDADE AFETIVA</p>
-          <p class="finale-declaration__body">
-            Bianca,
-            <strong>você é realmente única para mim</strong>. O meu coração — ele é inteiro seu. Tenho plena consciência,
-            verdade e responsabilidade afetiva pelo que sinto por você. Eu escolho você todos os dias, para
-            cuidar do nosso amor e fazer você se sentir segura, amada e insubstituível.
-          </p>
-        </div>
-
-        <div class="finale-letter" aria-label="Carta de amor, cuidado e carinho para Bianca">
-          <p class="finale-letter__badge">MEU AMOR, MEU CUIDADO E MEU CARINHO</p>
-          <p class="finale-letter__body">
-            Meu amor, olhar para cada foto dessa nossa caminhada só me faz ter ainda mais certeza do quanto
-            <strong>te amar é a melhor parte dos meus dias</strong>. Você me trouxe leveza, paz e um jeito de sorrir
-            que só existe quando estou do seu lado.
-          </p>
-          <p class="finale-letter__body">
-            Quero que você saiba que o meu cuidado por você mora em cada detalhe: em querer te ver bem, em ser o seu
-            abraço seguro nos dias cansados, em te ouvir com atenção, em cozinhar pra você, em rir das nossas
-            bobeiras e em proteger o que estamos construindo com todo o meu carinho.
-          </p>
-          <p class="finale-letter__body">
-            Eu prometo continuar te admirando como se fosse a primeira vez, cuidando do seu coração com delicadeza e
-            verdade, e caminhando de mãos dadas com você em cada novo capítulo que ainda vamos viver.
-            <strong>Obrigado por ser a minha mulher, o meu lar e o meu amor.</strong>
-          </p>
-        </div>
-
-        <button type="button" class="btn btn-yes" id="btnCelebrate">
-          <span class="btn-yes-shimmer" aria-hidden="true"></span>
-          <span class="btn-yes-label">❤️ EU TE AMO, BIANCA!</span>
+        <button type="button" class="tb-btn" id="btnIndex" title="Sumário de capítulos" aria-haspopup="dialog"
+          aria-controls="indexDrawer">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="15" y2="18"></line>
+          </svg>
+          <span class="tb-btn__label">Capítulos</span>
         </button>
       </div>
-    </footer>
 
-  </main>
+      <!-- Center Group: FlipHTML5 Pagination Controls -->
+      <div class="toolbar-group toolbar-group--center">
+        <button type="button" class="tb-btn tb-btn--icon" id="btnFirst" title="Primeira página"
+          aria-label="Ir para a capa">⟪</button>
+        <button type="button" class="tb-btn tb-btn--icon" id="btnPrev" title="Página anterior"
+          aria-label="Página anterior">‹</button>
+
+        <div class="page-counter" title="Página atual">
+          <span id="pageIndicator">1 / 38</span>
+          <div class="mini-progress" aria-hidden="true">
+            <div class="mini-progress__fill" id="bookProgressFill"></div>
+          </div>
+        </div>
+
+        <button type="button" class="tb-btn tb-btn--icon" id="btnNext" title="Próxima página"
+          aria-label="Próxima página">›</button>
+        <button type="button" class="tb-btn tb-btn--icon" id="btnLast" title="Última página"
+          aria-label="Ir para a contracapa">⟫</button>
+      </div>
+
+      <!-- Right Group: Zoom, Auto-Play, Sound & Fullscreen -->
+      <div class="toolbar-group">
+        <button type="button" class="tb-btn tb-btn--icon" id="btnZoomOut" title="Diminuir zoom"
+          aria-label="Diminuir zoom">−</button>
+        <button type="button" class="tb-btn tb-btn--zoom" id="btnZoomReset" title="Resetar zoom">
+          <span id="zoomLabel">100%</span>
+        </button>
+        <button type="button" class="tb-btn tb-btn--icon" id="btnZoomIn" title="Aumentar zoom"
+          aria-label="Aumentar zoom">+</button>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <button type="button" class="tb-btn tb-btn--icon" id="btnAutoPlay" title="Folhear automaticamente"
+          aria-pressed="false" aria-label="Alternar modo automático">▶</button>
+
+        <button type="button" class="tb-btn tb-btn--icon" id="btnSound" title="Som ao virar página"
+          aria-pressed="true" aria-label="Ativar ou silenciar som">🔊</button>
+
+        <button type="button" class="tb-btn tb-btn--icon" id="btnFullscreen" title="Tela cheia"
+          aria-label="Alternar tela cheia">⛶</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- FlipHTML5-Style Visual Thumbnails Strip Panel -->
+  <div class="panel-backdrop" id="thumbsBackdrop" aria-hidden="true"></div>
+  <section class="thumbs-panel" id="thumbsPanel" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="thumbsTitle">
+    <div class="thumbs-panel__header">
+      <div>
+        <p class="drawer-eyebrow">VISUALIZAÇÃO RÁPIDA</p>
+        <h2 class="drawer-title" id="thumbsTitle">Miniaturas das Páginas</h2>
+      </div>
+      <button type="button" class="drawer-close" id="thumbsClose" aria-label="Fechar miniaturas">✕</button>
+    </div>
+    <div class="thumbs-grid" id="thumbsGrid"></div>
+  </section>
+
+  <!-- Chapter Index Drawer (Sumário) -->
+  <div class="panel-backdrop" id="indexBackdrop" aria-hidden="true"></div>
+  <aside class="index-drawer" id="indexDrawer" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="indexTitle">
+    <div class="index-drawer__header">
+      <div>
+        <p class="drawer-eyebrow">MARCADOR DE PÁGINAS</p>
+        <h2 class="drawer-title" id="indexTitle">Sumário do Livro</h2>
+      </div>
+      <button type="button" class="drawer-close" id="indexClose" aria-label="Fechar sumário">✕</button>
+    </div>
+    <ul class="index-list" id="indexList"></ul>
+  </aside>
 
   <!-- Celebration Overlay (Shown on clicking final button) -->
   <section class="confirmation-overlay" id="confirmationOverlay" aria-hidden="true" role="dialog" aria-modal="true"
@@ -815,7 +1295,7 @@
       </div>
 
       <button type="button" class="btn-back" id="btnBack">
-        ← Voltar à nossa história
+        ← Voltar ao nosso livro
       </button>
     </div>
   </section>
@@ -829,6 +1309,12 @@
     </figure>
   </div>
 
+  <!-- Background Romantic Soundtrack -->
+  <audio id="bgMusic" src="musica/accidentally-in-love.mp3" loop preload="auto"></audio>
+
+  <!-- StPageFlip (HTML5 Curved Page-Peel Physics Engine — same feel as FlipHTML5) -->
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"
+    onerror="this.onerror=null;this.src='https://unpkg.com/page-flip@2.0.7/dist/js/page-flip.browser.min.js';"></script>
   <script src="script.js"></script>
 </body>
 
